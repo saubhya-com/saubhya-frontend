@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "purple-tonal",
+    "name": "Purple Tonal",
+    "colour": "purple",
+    "detail": "beige tonal embroidery, notch neck, embroidered hem and sleeves",
+    "img": "images/hq/purple-tonal-kurti-outdoor-front.jpg",
+    "hq": "purple-tonal-kurti-outdoor",
+    "ig": "https://www.instagram.com/p/Dd6mWVIokgx/"
+  },
+  {
+    "slug": "lilac-vine",
+    "name": "Lilac Vine",
+    "colour": "lilac",
+    "detail": "grey-mauve embroidery with side vine panels",
+    "img": "images/hq/lilac-vine-kurti-front.jpg",
+    "hq": "lilac-vine-kurti",
+    "ig": "https://www.instagram.com/p/DeCTHhBIfRy/"
+  },
+  {
+    "slug": "blush-lilac",
+    "name": "Blush Lilac",
+    "colour": "light pink-lilac",
+    "detail": "pink floral embroidery, notch neck, bell sleeves",
+    "img": "images/hq/blush-lilac-kurti-smile-front.jpg",
+    "hq": "blush-lilac-kurti-smile",
+    "ig": "https://www.instagram.com/p/Dd9NwP_pLPL/"
+  },
+  {
+    "slug": "mauve-yoke",
+    "name": "Mauve Yoke",
+    "colour": "mauve dusty pink",
+    "detail": "pink-gold floral yoke embroidery, bell sleeves",
+    "img": "images/hq/mauve-yoke-kurti-front.jpg",
+    "hq": "mauve-yoke-kurti",
+    "ig": "https://www.instagram.com/p/Dd_7FELp5be/"
+  },
+  {
+    "slug": "navy-garden",
+    "name": "Navy Garden",
+    "colour": "navy",
+    "detail": "multicolour floral embroidery, notch neck, balloon sleeves",
+    "img": "images/hq/navy-garden-kurti-front.jpg",
+    "hq": "navy-garden-kurti",
+    "ig": "https://www.instagram.com/p/DeA7KYHovWU/"
+  },
+  {
+    "slug": "royal-blue-tonal",
+    "name": "Royal Blue Tonal",
+    "colour": "royal blue",
+    "detail": "light blue tonal embroidery, round neck",
+    "img": "images/hq/royal-blue-tonal-kurti-pose-front.jpg",
+    "hq": "royal-blue-tonal-kurti-pose",
+    "ig": "https://www.instagram.com/p/Dd85ySYoOfv/"
+  },
+  {
+    "slug": "blue-notch",
+    "name": "Blue Notch",
+    "colour": "blue",
+    "detail": "white embroidery, notch neck",
+    "img": "images/hq/blue-notch-kurti-front.jpg",
+    "hq": "blue-notch-kurti",
+    "ig": "https://www.instagram.com/p/Dd_mKKJo23F/"
+  }
+]

@@ -40,7 +40,8 @@ export default function Analytics() {
         load(`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`);
       }
       if (CLARITY_ID) {
-        const c: Queue = (...a) => { (c.q ||= []).push(a); };
+        // same queue as Clarity's own snippet: calls made before its script loads are replayed
+        const c: Queue = function () { (c.q ||= []).push(arguments); };
         window.clarity ||= c;
         load(`https://www.clarity.ms/tag/${CLARITY_ID}`);
       }

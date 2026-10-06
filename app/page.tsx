@@ -112,7 +112,7 @@ export default function Page() {
             <a href="#collection">Shop</a>
             <a href="#lookbook">Lookbook</a>
             <a href="#faq">FAQ</a>
-            <a className="wa-link" href="#contact"><Icon id="wa" />WhatsApp</a>
+            <a className="wa-link" href="#contact"><Icon id="wa" />Order now</a>
           </nav>
         </div>
       </header>

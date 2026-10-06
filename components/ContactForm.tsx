@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, type FormEvent } from "react";
 import { WA } from "@/data/site";
+import { track } from "./Analytics";
 
 type Option = { slug: string; name: string; ig: string; thumb: string };
 
@@ -33,6 +34,7 @@ export default function ContactForm({ options }: { options: Option[] }) {
     if (val("type")) lines.push(`Looking for: ${val("type")}`);
     if (val("bust")) lines.push(`Bust: ${val("bust")} inch`);
     if (val("message")) lines.push("", val("message"));
+    track("whatsapp_click", { section: "contact_form", link_text: "Send on WhatsApp", kurti: opt?.value ? opt.dataset.name : undefined, set_type: val("type") || undefined });
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
   };
 

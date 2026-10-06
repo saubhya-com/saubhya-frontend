@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { SITE } from "@/data/site";
+import Analytics from "@/components/Analytics";
 import "./globals.css";
 
 const OG_TITLE = "Saubhya | Handpicked Kurtis in Nepal";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: "Kurti in Nepal: Handpicked Cotton Kurtis & Kurti Sets | Saubhya",
+  title: "Kurti in Nepal: Handpicked Cotton Kurtis & Sets | Saubhya",
+  // <=60 / <=155 chars so Google doesn't truncate (2026-10-06 meta-tag scan)
   description:
-    "Saubhya sells handpicked embroidered cotton viscose kurtis and kurti sets in Nepal for daily and office wear. " +
-    "Doesn't fade or shrink. Size by bust, real video on request, delivery all over Nepal. Order on WhatsApp.",
+    "Handpicked embroidered cotton viscose kurtis and kurti sets for daily and office wear." +
+    " Size by bust, delivery all over Nepal. Order on WhatsApp.",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   authors: [{ name: "Saubhya" }],
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website", siteName: "Saubhya", locale: "en_NP", url: "/", title: OG_TITLE,
     description: "Handpicked cotton viscose kurtis for every day. Size by bust, real video on request, delivery all over Nepal.",
-    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "Purple embroidered cotton kurti by Saubhya" }],
+    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "Saubhya: handpicked kurtis for every day. Order on WhatsApp." }],
   },
   twitter: {
     card: "summary_large_image", title: OG_TITLE, images: ["/images/og.jpg"],
@@ -36,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preload" as="font" type="font/woff2" href="/fonts/mukta-400-latin.woff2" crossOrigin="" />
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
       </head>
-      <body>{children}</body>
+      <body>{children}<Analytics /></body>
     </html>
   );
 }

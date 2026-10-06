@@ -3,6 +3,10 @@ import kurtiRows from "./kurtis.json";
 export const SITE = "https://saubhya.com";
 export const WA = "9779768908134";
 export const PHONE = "+977-9768908134";
+// Visitor tracking (components/Analytics.tsx). Empty = off. GA_ID: Google Analytics 4 "G-XXXXXXXXXX".
+// CLARITY_ID: Microsoft Clarity project id (session recordings + heatmaps).
+export const GA_ID = "G-QCTZDNWGE6";
+export const CLARITY_ID = "";
 export const SAME_AS = ["https://www.instagram.com/saubhya.np", "https://www.tiktok.com/@saubhya.np"];
 export const DESCRIPTION =
   "Saubhya is a Nepali kurti brand that sells handpicked embroidered cotton viscose short kurtis " +

@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { WA } from "@/data/site";
+import { track } from "./Analytics";
 
 const KEY = "saubhya_luck";
 // seen = a 1-year cookie (Rohan asked for a cookie) or the older localStorage flag; either one keeps it hidden
@@ -26,9 +27,11 @@ export default function ScratchCard({ bg }: { bg: ReactNode }) {
     if (seen() || /bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) return;
     setCode("SAUBHYA-FD-" + Math.random().toString(36).slice(2, 6).toUpperCase());
     // mark it seen the moment it shows, so a refresh (closed or not) never brings it back
-    const t = setTimeout(() => { remember(); setOpen(true); }, 1800);
+    const t = setTimeout(() => { remember(); setOpen(true); track("scratch_card_shown"); }, 1800);
     return () => clearTimeout(t);
   }, []);
+
+  useEffect(() => { if (done) track("scratch_card_revealed"); }, [done]);
 
   const close = useCallback(() => { remember(); setOpen(false); }, []);
 

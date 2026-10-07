@@ -145,8 +145,8 @@ export default function Page() {
           <div className="wrap">
             <figure><Pic name="blush-lilac-kurti-smile-front" alt="Blush lilac cotton kurti with pink floral embroidery on the notch neck and cuffs" sizes="(min-width: 900px) 45vw, 100vw" /></figure>
             <div>
-              <h2 id="detail-h">Looks dressy. Feels like <em>pyjamas</em>.</h2>
-              <p className="lede">Soft enough for the sofa, pretty enough for the office.</p>
+              <h2 id="detail-h">Looks dressy. Feels <em>effortless</em>.</h2>
+              <p className="lede">Light and soft for a full day, pretty enough for the office.</p>
               <dl className="facts">
                 <div><dt>Cotton viscose</dt><dd>Light, soft, breathable</dd></div>
                 <div><dt>Doesn&apos;t fade</dt><dd>Doesn&apos;t shrink either</dd></div>

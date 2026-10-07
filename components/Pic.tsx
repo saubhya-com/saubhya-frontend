@@ -18,12 +18,12 @@ export function ver(src: string) {
   return `${src}?v=${hash}`;
 }
 
-// every WebP width make_images.py could fill for this photo (800 always; 1600 and 2400 only from big enough masters)
-const srcset = (name: string) => [800, 1600, 2400]
+// every WebP width make_images.py could fill for this photo (800 always; 1200, 1600 and 2400 only from big enough masters)
+export const srcset = (name: string) => [800, 1200, 1600, 2400]
   .filter(w => fs.existsSync(path.join(PUBLIC, "images/hq", `${name}-${w}.webp`)))
   .map(w => `${ver(`/images/hq/${name}-${w}.webp`)} ${w}w`).join(", ");
 
-/** <picture> for a public/images/hq/<name> photo: 800/1600/2400w WebP, 1200w JPG fallback (made by make_images.py). */
+/** <picture> for a public/images/hq/<name> photo: 800/1200/1600/2400w WebP, 1200w JPG fallback (made by make_images.py). */
 export function Pic({ name, alt, sizes, eager = false }: { name: string; alt: string; sizes: string; eager?: boolean }) {
   const jpg = `/images/hq/${name}.jpg`;
   const { width, height } = dims(jpg);
@@ -37,6 +37,6 @@ export function Pic({ name, alt, sizes, eager = false }: { name: string; alt: st
   );
 }
 
-export function Icon({ id }: { id: "wa" | "user" | "ig" | "arrow" | "close" | "play" | "tape" | "box" }) {
+export function Icon({ id }: { id: "wa" | "user" | "ig" | "arrow" | "close" }) {
   return <svg aria-hidden="true"><use href={`#${id}`} /></svg>;
 }

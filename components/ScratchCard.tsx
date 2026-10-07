@@ -57,7 +57,7 @@ export default function ScratchCard({ bg }: { bg: ReactNode }) {
     c.fillStyle = "rgba(253,246,247,.82)";
     c.beginPath(); c.roundRect(r.width * .14, r.height * .34, r.width * .72, r.height * .32, 999); c.fill();
     c.fillStyle = "#4A1E33"; c.textAlign = "center"; c.textBaseline = "middle";
-    c.font = `400 ${Math.round(r.width / 7.2)}px "Pinyon Script", cursive`;
+    c.font = `italic 400 ${Math.round(r.width / 9)}px Fondamento, "Apple Chancery", cursive`;
     c.fillText("Scratch here", r.width / 2, r.height / 2 + r.width / 60);
     // erase with an opaque stroke: reusing the 9%-alpha hatch colour made each swipe remove only 9% of the foil
     c.globalCompositeOperation = "destination-out"; c.strokeStyle = "#000"; c.lineCap = c.lineJoin = "round"; c.lineWidth = Math.max(34, r.width / 9);
@@ -71,7 +71,7 @@ export default function ScratchCard({ bg }: { bg: ReactNode }) {
     addEventListener("keydown", key);
     // wait for the display font so "Scratch here" isn't drawn in the fallback serif; repaint if the card is resized
     let ro: ResizeObserver | undefined;
-    document.fonts.load('400 40px "Pinyon Script"').finally(() => {
+    document.fonts.load('italic 400 40px Fondamento').finally(() => {
       paint();
       let w = card.current?.offsetWidth;
       ro = new ResizeObserver(() => { if (card.current && card.current.offsetWidth !== w) { w = card.current.offsetWidth; paint(); } });

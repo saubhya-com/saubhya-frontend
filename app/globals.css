@@ -7,7 +7,7 @@
 @font-face{font-family:'Bodoni Moda';font-weight:400;font-display:swap;src:url(/fonts/bodoni-moda-400-latin.woff2) format('woff2')}
 @font-face{font-family:'Bodoni Moda';font-weight:500;font-display:swap;src:url(/fonts/bodoni-moda-500-latin.woff2) format('woff2')}
 @font-face{font-family:'Bodoni Moda';font-weight:600;font-display:swap;src:url(/fonts/bodoni-moda-600-latin.woff2) format('woff2')}
-@font-face{font-family:'Pinyon Script';font-weight:400;font-display:swap;src:url(/fonts/pinyon-script-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Fondamento';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/fondamento-400-italic-latin.woff2) format('woff2')}
 :root{
   /* soft blush world: the pink of the Blush Lilac kurti is the ground, rose and lilac thread colours own whole sections,
      deep berry is the ink. One script word per moment, never a script paragraph. */
@@ -16,7 +16,7 @@
   --ink:#4A1E33; --ink-2:#5E2A43; --muted:#7A4A60; --soft:#8A6276;
   --accent:#A3305F; --accent-2:#C2507F;
   --wa:#1F7A4D; --wa-hover:#17663F;
-  --display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif; --script:"Pinyon Script","Snell Roundhand",cursive;
+  --display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif; --script:Fondamento,"Apple Chancery",cursive;
   --text:Mukta,system-ui,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
   --gutter:clamp(16px,4vw,56px);
@@ -37,8 +37,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 h2,h3,.display{font-family:var(--display);font-weight:500;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:clamp(38px,4.8vw,70px)}
 .lede{color:var(--muted);max-width:32em;text-wrap:pretty}
-.script{font-family:var(--script);font-weight:400;letter-spacing:0;line-height:.8;color:var(--accent)}
-.sprig{display:block;width:44px;height:44px;color:var(--accent-2)}
+.script{font-family:var(--script);font-style:italic;font-weight:400;letter-spacing:0;line-height:.9;color:var(--accent)}
 
 /* buttons and links: soft pills */
 .btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:16px;
@@ -76,7 +75,7 @@ nav a.wa-link svg{width:16px;height:16px;margin-top:-2px}
 .slide img{object-fit:cover;object-position:50% 0%}
 .hero-copy{container-type:inline-size;min-width:0;display:flex;flex-direction:column;gap:40px}
 .hero .display{font-size:clamp(64px,26cqi,150px);line-height:.9;font-weight:500;margin-left:-.04em}
-.hero .display .script{display:block;font-size:1.3em;margin:.02em 0 0 .32em;line-height:.85}
+.hero .display .script{display:block;font-size:1.05em;margin:.04em 0 0 .3em;line-height:.9}
 .hero h1{font-size:clamp(20px,1.6vw,24px);font-weight:500;line-height:1.35;margin:28px 0 8px;max-width:18em;color:var(--ink)}
 .hero .sub{color:var(--muted);max-width:24em;margin-bottom:32px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
@@ -90,13 +89,14 @@ nav a.wa-link svg{width:16px;height:16px;margin-top:-2px}
 @media(max-width:900px){
   .hero{padding-top:20px}
   .hero .wrap{grid-template-columns:1fr;gap:44px}
-  .hero-frame{width:min(86%,440px);min-width:0;margin-top:16px}
+  /* the svh cap keeps the whole photo on screen with the phone turned sideways */
+  .hero-frame{width:min(86%,440px,calc((100svh - 120px) * .667));min-width:0;margin-top:16px}
   .hero-frame::before{inset:-12px -12px 12px 12px}
   .hero .display{font-size:clamp(60px,22cqi,110px)}
   .hero h1{margin-top:20px}
 }
 
-section{padding:clamp(80px,10vw,144px) 0}
+section{padding:clamp(64px,10vw,144px) 0}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26em);gap:20px 48px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
 @media(max-width:820px){.head{grid-template-columns:1fr}}
 
@@ -114,12 +114,6 @@ figcaption{position:absolute;left:14px;bottom:14px;pointer-events:none;color:var
   .look{grid-template-columns:1fr 1fr;gap:10px}
 }
 
-/* customer voice: the rose field */
-.voice{background:var(--rose);color:var(--ink);padding:clamp(72px,9vw,128px) 0;text-align:center}
-.voice .sprig{margin:0 auto 28px;color:var(--accent)}
-.voice blockquote{font-family:var(--display);font-weight:500;font-size:clamp(40px,6vw,96px);line-height:1.02;letter-spacing:-.015em;max-width:12em;margin:0 auto;text-wrap:balance}
-.voice blockquote .script{font-size:1.3em;color:var(--accent)}
-.voice cite{display:block;font-style:normal;color:var(--ink-2);margin-top:30px}
 
 /* detail */
 .detail .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,112px);align-items:center}
@@ -183,7 +177,7 @@ figcaption{position:absolute;left:14px;bottom:14px;pointer-events:none;color:var
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.mark .ghost{animation:none}}
 .about h2{margin-bottom:28px}
-.about h2 .script{font-size:1.25em;padding-right:.08em}
+.about h2 .script{font-size:1.05em;padding-right:.08em}
 .about .first{font-size:clamp(21px,1.9vw,26px);line-height:1.4;margin-bottom:22px;color:var(--ink);font-weight:500;text-wrap:pretty}
 .about p{color:var(--muted);margin-bottom:16px;max-width:38em}
 .about a{color:var(--accent)}
@@ -194,20 +188,31 @@ figcaption{position:absolute;left:14px;bottom:14px;pointer-events:none;color:var
 @media(max-width:900px){.about .wrap{grid-template-columns:1fr}.mark{aspect-ratio:auto;padding:40px 24px}.mark .seal{width:min(42%,220px)}}
 @media(max-width:560px){.pillars{grid-template-columns:1fr;gap:16px}}
 
-/* how buying works: the lilac field */
+/* how buying works: the lilac field, the promises shown as a short WhatsApp chat pinned slightly askew */
 .honest{background:var(--lilac);color:var(--ink)}
-.honest h2 .script{display:inline-block;font-size:1.2em;padding-right:.08em}
-.honest .lede{color:var(--ink-2);margin-bottom:22px}
-.steps{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.steps li{counter-increment:step;position:relative;overflow:hidden;background:var(--lilac-2);border-radius:var(--r);padding:30px 28px 34px;
-          box-shadow:0 1px 0 rgba(74,30,51,.06),0 22px 40px -34px rgba(74,30,51,.55);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.steps li:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(74,30,51,.06),0 30px 50px -34px rgba(74,30,51,.6)}
-.steps li::after{content:"0" counter(step);position:absolute;right:20px;top:6px;font-family:var(--display);font-size:84px;line-height:1;color:color-mix(in srgb,var(--accent) 12%,transparent)}
-.steps .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--paper);color:var(--accent);margin-bottom:22px}
-.steps .ic svg{width:26px;height:26px}
-.steps h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:10px;color:var(--ink)}
-.steps p{color:var(--ink-2)}
-@media(max-width:900px){.steps{grid-template-columns:1fr;gap:14px}}
+.honest .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24rem);gap:48px clamp(40px,7vw,120px);align-items:center}
+.honest h2{margin-bottom:24px}
+.honest h2 .script{display:inline-block;font-size:1.05em;padding-right:.08em}
+.honest .lede{color:var(--ink-2);margin-bottom:28px;max-width:26em}
+.wa-chat{background:#EFE7DD;border-radius:28px;overflow:hidden;transform:rotate(1.5deg);font-size:16px;line-height:1.4;color:#111B21;
+         box-shadow:0 0 0 8px rgba(255,255,255,.45),0 34px 60px -30px rgba(74,30,51,.6)}
+.wa-top{display:flex;align-items:center;gap:12px;background:var(--paper);padding:14px 18px;border-bottom:1px solid rgba(17,27,33,.08)}
+.wa-top img{width:40px;height:40px;border-radius:50%;background:#1a1012;padding:6px}
+.wa-top b{display:block;font-size:16px;line-height:1.2}
+.wa-top small{display:block;font-size:13px;color:#667781}
+.wa-msgs{display:flex;flex-direction:column;gap:6px;padding:18px 14px 22px}
+.wa-msgs .in,.wa-msgs .out{max-width:84%;padding:7px 11px 8px;border-radius:12px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.wa-msgs .in{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.wa-msgs .out{align-self:flex-end;background:#D9FDD3;border-top-right-radius:4px;margin-top:6px}
+.wa-msgs .out::after{content:"\2713\2713";display:inline-block;margin-left:8px;font-size:11px;letter-spacing:-.3em;color:#53BDEB}
+.wa-msgs .wa-vid{width:min(52%,180px);padding:4px}
+.wa-msgs .wa-vid::after{display:none}
+.wa-vid .ph{position:relative;display:block;aspect-ratio:3/4;border-radius:9px;overflow:hidden;background:var(--rose-2)}
+.wa-vid .ph picture,.wa-vid .ph img{width:100%;height:100%}
+.wa-vid .ph img{object-fit:cover;object-position:50% 8%}
+.wa-vid .play{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:rgba(17,27,33,.5);display:grid;place-items:center}
+.wa-vid .play::before{content:"";margin-left:4px;border-left:15px solid #fff;border-block:9px solid transparent}
+@media(max-width:900px){.honest .wrap{grid-template-columns:1fr}.wa-chat{max-width:24rem;transform:rotate(1deg)}}
 
 /* faq */
 .faq .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px clamp(32px,6vw,96px)}
@@ -222,29 +227,26 @@ figcaption{position:absolute;left:14px;bottom:14px;pointer-events:none;color:var
 .faq details p{color:var(--muted);padding:0 0 24px;max-width:40em}
 @media(max-width:900px){.faq .wrap{grid-template-columns:1fr}}
 
-/* instagram */
-.tt-av{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#1a1012;padding:9px;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #B0841A}
-.insta{background:var(--paper)}
-.insta h2 .script{font-size:1.2em;padding-right:.1em}
-.insta .lede{margin-bottom:18px}
-.insta .links{display:flex;flex-wrap:wrap;gap:12px 28px}
-.insta .frames{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-.insta .frame{background:#fff;overflow:hidden;border-radius:var(--r);container-type:inline-size;box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(74,30,51,.4)}
-.insta iframe{display:block;width:100%;height:calc(162px + 66.8cqw);border:0}
-.tt-card{display:flex;flex-direction:column;text-decoration:none;color:#111}
-.tt-head{display:flex;align-items:center;gap:14px;padding:18px 20px}
-.tt-head .tt-av img{width:100%;height:100%;border-radius:0;background:none}
-.tt-head b{display:block;font-size:16px;font-weight:600;line-height:1.2}
-.tt-head small{display:block;font-size:14px;color:#666}
-.tt-logo{width:24px;height:24px;margin-left:auto;align-self:flex-start}
-.tt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.tt-grid span{aspect-ratio:1;overflow:hidden;background:var(--rose-2)}
-.tt-grid img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .5s var(--ease)}
-.tt-card:hover .tt-grid img{transform:scale(1.03)}
-.tt-cta{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;font-weight:600;color:var(--accent)}
-.tt-cta svg{width:16px;height:16px}
-.tt-card:hover .tt-cta{color:var(--ink)}
-@media(max-width:900px){.insta .frames{grid-template-columns:1fr}}
+/* instagram: big line, two buttons, and a strip of our photos gliding past like a reel */
+.insta{background:var(--paper);overflow:clip}
+.insta-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-bottom:clamp(32px,4vw,56px)}
+.insta h2 em{font-style:normal;color:var(--accent)}
+.insta .lede{margin-top:16px}
+.insta .links{display:flex;flex-wrap:wrap;gap:12px}
+.btn-ig{background:var(--accent);color:#fff}
+.btn-ig:hover{background:var(--ink-2)}
+.btn-tt{background:var(--ink);color:#fff}
+.btn-tt:hover{background:#2A0F1C}
+.reel{overflow:hidden}
+.reel-track{display:flex;gap:14px;width:max-content;animation:reel 80s linear infinite}
+.reel:hover .reel-track,.reel:focus-within .reel-track{animation-play-state:paused}
+@keyframes reel{to{transform:translateX(calc(-50% - 7px))}}
+.reel a{position:relative;flex:none;height:clamp(240px,28vw,380px);aspect-ratio:2/3;border-radius:18px;overflow:hidden;background:var(--rose-2)}
+.reel img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.reel .play{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(17,27,33,.45);display:grid;place-items:center}
+.reel .play::before{content:"";margin-left:3px;border-left:10px solid #fff;border-block:6px solid transparent}
+.reel .nm{position:absolute;left:12px;bottom:12px;font-size:14px;font-weight:500;background:color-mix(in srgb,var(--paper) 88%,transparent);padding:4px 12px 2px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.reel{overflow-x:auto}.reel-track{animation:none}}
 
 /* contact: the berry band, the page's one loud moment; every WhatsApp button on the page lands here */
 .contact{padding:clamp(48px,5vw,72px) 0 clamp(64px,8vw,112px);position:relative;overflow:hidden;color:#FBEFF3;background:radial-gradient(90% 120% at 0% 0%,#8C2C58,transparent 60%),linear-gradient(135deg,#6A2246,#4A1E33 70%)}
@@ -254,7 +256,7 @@ figcaption{position:absolute;left:14px;bottom:14px;pointer-events:none;color:var
 .contact .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--wa);padding:8px 16px 6px;border-radius:999px;margin-bottom:24px}
 .contact .eyebrow svg{width:16px;height:16px;margin-top:-2px}
 .contact h2{font-size:clamp(46px,5.6vw,86px);margin-bottom:22px;color:#fff}
-.contact h2 .script{display:inline-block;font-size:1.22em;color:var(--rose);padding-right:.1em}
+.contact h2 .script{display:inline-block;font-size:1.05em;color:var(--rose);padding-right:.1em}
 .contact .lede{color:#EED7E0;font-size:18px;max-width:30em}
 .contact .how{font-family:var(--text);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin:36px 0 14px}
 .perks{list-style:none;counter-reset:p;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin:0 0 34px}
@@ -267,15 +269,10 @@ figcaption{position:absolute;left:14px;bottom:14px;pointer-events:none;color:var
 .contact address a{display:inline-flex;align-items:center;gap:10px;width:max-content;font-size:clamp(24px,2.4vw,32px);font-weight:600;color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:.2em}
 .contact address a:hover{text-decoration-color:#fff}
 .contact address svg{width:.9em;height:.9em;color:#6BD49A}
-.contact .steps-col figure{display:none}
 .contact .inner{background:var(--paper);color:var(--ink);border-radius:calc(var(--r) + 6px);padding:clamp(26px,3.6vw,48px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6),0 0 0 6px rgba(255,255,255,.08)}
 .contact:target .inner{animation:ring 1.4s .5s var(--ease)}
 @keyframes ring{0%{box-shadow:0 40px 80px -40px rgba(0,0,0,.6),0 0 0 6px rgba(255,255,255,.08)}35%{box-shadow:0 40px 80px -40px rgba(0,0,0,.6),0 0 0 12px rgba(235,184,198,.75)}100%{box-shadow:0 40px 80px -40px rgba(0,0,0,.6),0 0 0 6px rgba(255,255,255,.08)}}
 .contact .btn-wa{width:100%;justify-content:center;font-size:17px;padding:17px 28px 15px}
-@media(min-width:1100px){
-  .contact .steps-col figure{display:block;position:relative;overflow:hidden;width:150px;aspect-ratio:2/3;border-radius:16px;margin-top:32px;transform:rotate(-4deg);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
-  .contact .steps-col figure picture,.contact .steps-col figure img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-}
 @media(max-width:900px){.contact .box{grid-template-columns:1fr;grid-template-areas:"pitch" "form" "steps";grid-template-rows:auto}.contact .inner{margin-top:28px}.contact .how{margin-top:44px}}
 @media(max-width:420px){.perks{grid-template-columns:1fr}}
 form{display:grid;gap:22px}
@@ -308,7 +305,8 @@ form .btn{justify-self:start;margin-top:6px}
 .luck.open{display:grid;animation:fadein .6s var(--ease)}
 @keyframes fadein{from{opacity:0}}
 .luck-bg{position:fixed;inset:0;background:var(--blush)}
-.luck-bg picture{position:absolute;top:50%;right:6vw;transform:translateY(-50%);width:min(38vw,calc(88vh * .667),520px);aspect-ratio:2/3;border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -36px rgba(74,30,51,.55)}
+/* kept smaller than the hero photo: a bigger image painting at 1.8 s would become the page's LCP */
+.luck-bg picture{position:absolute;top:50%;right:6vw;transform:translateY(-50%);width:min(34vw,calc((100svh - 200px) * .667),480px);aspect-ratio:2/3;border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -36px rgba(74,30,51,.55)}
 .luck-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
 @media(max-width:900px){.luck-bg picture{display:none}}
 .luck-box{position:relative;width:min(380px,100%);justify-self:start;margin-left:clamp(0px,9vw,160px)}
@@ -334,18 +332,62 @@ form .btn{justify-self:start;margin-top:6px}
 footer{background:var(--ink);color:#E9CFDA;padding:clamp(64px,8vw,104px) 0 36px}
 .foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:48px;border-bottom:1px solid #6B3A52}
 .foot-top .display{font-size:clamp(44px,6.4vw,100px);line-height:.98;color:#FBEFF3}
-.foot-top .display .script{color:var(--rose);font-size:1.3em}
+.foot-top .display .script{color:var(--rose);font-size:1.05em}
 .foot-links{display:flex;gap:28px;flex-wrap:wrap;font-weight:500}
 .foot-links a{text-decoration:none;color:#FBEFF3}
 .foot-links a:hover{color:var(--rose)}
 .foot-bot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:24px;font-size:15px}
 .foot-bot img{height:44px;width:auto}
 
-.fab{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:50;width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;
-     display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(15,70,44,.6)}
-.js .fab{opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .4s,transform .4s var(--ease)}
-.js .fab.on{opacity:1;pointer-events:auto;transform:none}
-.fab svg{width:27px;height:27px}
+/* phones: 93% of visitors (Clarity, Oct 2026). Long stacks become swipe rows that peek the next card, the hero
+   names the kurti right under its photo, and every tap target is at least 44px. */
+@media(max-width:720px){
+  header .wrap{height:60px}
+  .brand img{height:44px}
+  nav a.wa-link{padding:12px 18px 10px}
+  section,article{scroll-margin-top:64px}
+  .more{min-height:44px}
+
+  .hero{padding:12px 0 56px}
+  .hero .wrap{gap:20px}
+  .hero-copy{gap:0}
+  .now{order:-1;align-items:center;border-top:0;border-bottom:1px solid var(--line-2);padding:0 0 16px;margin-bottom:22px}
+  .now b{font-size:23px}
+  .dots{gap:14px}
+  .dots button::before{margin:-17px -7px;height:44px}
+  .hero .display{font-size:clamp(56px,21cqi,96px)}
+  .hero h1{font-size:19px;margin-top:18px}
+  .hero .sub{margin-bottom:24px}
+  .hero .ctas{justify-content:center;gap:8px}
+  .hero .ctas .btn{flex:1 1 100%;justify-content:center}
+
+  /* swipe rows, full bleed to the screen edges */
+  .look,.rv-list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+    margin:0 calc(-1 * var(--gutter));padding:2px var(--gutter) 28px;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+  .look::-webkit-scrollbar,.rv-list::-webkit-scrollbar{display:none}
+  .look{padding-bottom:4px}
+  .look figure{flex:0 0 62%;scroll-snap-align:start}
+  .rv-list{columns:auto;align-items:start}
+  .rv{flex:0 0 84%;margin:0;scroll-snap-align:start}
+
+  .grid{gap:36px 12px}
+  .card .ph{margin-bottom:12px}
+  .card h3{font-size:21px}
+  .card p{margin-bottom:0}
+
+
+  .honest .btn,form .btn{width:100%;justify-content:center}
+  .foot-links a,.contact address a{padding-block:10px}
+  .foot-links a{display:inline-block}
+}
+/* phone turned sideways: photo beside the words, like desktop, instead of a small photo alone in a wide column */
+@media(max-width:900px) and (orientation:landscape) and (max-height:520px){
+  .hero .wrap{grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start}
+  .hero-frame{width:calc((100svh - 110px) * .667);margin-top:8px}
+  .hero .display{font-size:clamp(48px,14cqi,76px)}
+}
+/* no hover on touch screens: a tapped photo stayed scaled up */
+@media(hover:none){.look figure:hover,.card .ph:hover{transform:none;box-shadow:none}}
 
 @media(prefers-reduced-motion:reduce){
   .slide,.look figure,.card .ph,.btn{transition:none}

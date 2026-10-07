@@ -52,7 +52,7 @@ for p in sorted(SRC.glob("*.*")):
 # Site crops (2026-10-06): one 2:3 portrait per photo in FRAMES, cut from the full-res master, never upscaled.
 #   "full"   = head to hem: her face looks good, so it stays (Rohan: "if the face looks good show the face")
 #   "nohead" = a clean cut at the neck, no chin or lips peeking in, for a strong kurti shot with an odd face
-# Head top, chin and body centre come from macOS Vision (tools/faces.swift). Output: hq/<name>-front-{800,1600,2400}.webp
+# Head top, chin and body centre come from macOS Vision (tools/faces.swift). Output: hq/<name>-front-{800,1200,1600,2400}.webp
 # (only sizes the crop can fill) + hq/<name>-front.jpg (1200w fallback).
 FRAMES = {
     "purple-tonal-kurti-outdoor": "full", "purple-tonal-kurti-gate": "full", "purple-tonal-kurti-studio": "full",
@@ -77,7 +77,7 @@ for line in subprocess.run([str(FACES), *(str(masters[n]) for n in FRAMES)], cap
     w = min(W, round(h * 2 / 3)); h = round(w * 3 / 2)
     x0 = max(0, min(W - w, round(cx * W - w / 2)))
     k = im.crop((x0, y0, x0 + w, y0 + h))
-    for size in (800, 1600, 2400):
+    for size in (800, 1200, 1600, 2400):
         if size > w and size != 800: continue
         r = k.copy(); r.thumbnail((size, size * 2)); r.save(OUT / f"{name}-front-{size}.webp", quality=86, method=6)
     r = k.copy(); r.thumbnail((1200, 2400)); r.save(OUT / f"{name}-front.jpg", quality=88, optimize=True, progressive=True)

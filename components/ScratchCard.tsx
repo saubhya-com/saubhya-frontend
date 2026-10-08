@@ -103,7 +103,7 @@ export default function ScratchCard({ bg }: { bg: ReactNode }) {
       <div className="luck-bg">{bg}</div>
       <button className="x" type="button" aria-label="Close" onClick={close}><svg aria-hidden="true"><use href="#close" /></svg></button>
       <div className="luck-box">
-        <img className="logo" src="/images/logo-dark.png" alt="Saubhya" width={286} height={302} />
+        <img className="logo" src="/images/logo-dark-192.png" alt="Saubhya" width={182} height={192} />
         <h2 id="luck-h">Try your luck</h2>
         <p className="lsub">Scratch below to see what you won</p>
         <div className={done ? "scratch done" : "scratch"} ref={card}>

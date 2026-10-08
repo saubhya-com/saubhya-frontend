@@ -5,6 +5,7 @@ import Hero from "@/components/Hero";
 import ContactForm from "@/components/ContactForm";
 import ScratchCard from "@/components/ScratchCard";
 import AutoScroll from "@/components/AutoScroll";
+import AfterLoad from "@/components/AfterLoad";
 
 const IG = "https://www.instagram.com/saubhya.np";
 const TT = "https://www.tiktok.com/@saubhya.np";
@@ -104,7 +105,7 @@ export default function Page() {
 
       <header id="hdr" className="on-plum">
         <div className="wrap">
-          <a className="brand" href="/" aria-label="Saubhya home"><img src="/images/logo-dark.png" alt="Saubhya logo" width={286} height={302} /></a>
+          <a className="brand" href="/" aria-label="Saubhya home"><img src="/images/logo-dark-192.png" alt="Saubhya logo" width={182} height={192} /></a>
           <nav aria-label="Main">
             <a href="#collection">Shop</a>
             <a href="#lookbook">Lookbook</a>
@@ -132,10 +133,10 @@ export default function Page() {
               <p className="lede">You don&apos;t need an occasion to look good. At home, at the office, out for tea.</p>
             </div>
             <div className="look">
-              <figure><a href={ig("purple-tonal")} {...ext} aria-label="Purple Tonal on Instagram"><Pic name="purple-tonal-kurti-gate-front" alt="Purple embroidered cotton kurti, worn by a garden gate" sizes="(min-width: 900px) 24vw, 50vw" /></a><figcaption>Purple Tonal</figcaption></figure>
-              <figure><a href={ig("lilac-vine")} {...ext} aria-label="Lilac Vine on Instagram"><Pic name="lilac-vine-kurti-front" alt="Lilac kurti with grey-mauve embroidery and side vine panels, worn in a garden" sizes="(min-width: 900px) 24vw, 50vw" /></a><figcaption>Lilac Vine</figcaption></figure>
-              <figure><a href={ig("navy-garden")} {...ext} aria-label="Navy Garden on Instagram"><Pic name="navy-garden-kurti-front" alt="Navy kurti with multicolour floral embroidery and balloon sleeves" sizes="(min-width: 900px) 24vw, 50vw" /></a><figcaption>Navy Garden</figcaption></figure>
-              <figure><a href={ig("blue-notch")} {...ext} aria-label="Blue Notch on Instagram"><Pic name="blue-notch-kurti-front" alt="Blue kurti with white embroidery and a notch neck" sizes="(min-width: 900px) 24vw, 50vw" /></a><figcaption>Blue Notch</figcaption></figure>
+              <figure><a href={ig("purple-tonal")} {...ext} aria-label="Purple Tonal on Instagram"><AfterLoad><Pic name="purple-tonal-kurti-gate-front" alt="Purple embroidered cotton kurti, worn by a garden gate" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad></a><figcaption>Purple Tonal</figcaption></figure>
+              <figure><a href={ig("lilac-vine")} {...ext} aria-label="Lilac Vine on Instagram"><AfterLoad><Pic name="lilac-vine-kurti-front" alt="Lilac kurti with grey-mauve embroidery and side vine panels, worn in a garden" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad></a><figcaption>Lilac Vine</figcaption></figure>
+              <figure><a href={ig("navy-garden")} {...ext} aria-label="Navy Garden on Instagram"><AfterLoad><Pic name="navy-garden-kurti-front" alt="Navy kurti with multicolour floral embroidery and balloon sleeves" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad></a><figcaption>Navy Garden</figcaption></figure>
+              <figure><a href={ig("blue-notch")} {...ext} aria-label="Blue Notch on Instagram"><AfterLoad><Pic name="blue-notch-kurti-front" alt="Blue kurti with white embroidery and a notch neck" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad></a><figcaption>Blue Notch</figcaption></figure>
             </div>
             <AutoScroll target=".look" />
           </div>
@@ -143,7 +144,7 @@ export default function Page() {
 
         <section className="detail" aria-labelledby="detail-h">
           <div className="wrap">
-            <figure><Pic name="blush-lilac-kurti-smile-front" alt="Blush lilac cotton kurti with pink floral embroidery on the notch neck and cuffs" sizes="(min-width: 900px) 45vw, 100vw" /></figure>
+            <figure><AfterLoad><Pic name="blush-lilac-kurti-smile-front" alt="Blush lilac cotton kurti with pink floral embroidery on the notch neck and cuffs" sizes="(min-width: 900px) 45vw, 100vw" /></AfterLoad></figure>
             <div>
               <h2 id="detail-h">Looks dressy. Feels <em>effortless</em>.</h2>
               <p className="lede">Light and soft for a full day, pretty enough for the office.</p>
@@ -333,7 +334,7 @@ export default function Page() {
             </div>
           </div>
           <div className="foot-bot">
-            <img src="/images/logo-light.png" alt="Saubhya" width={286} height={302} loading="lazy" />
+            <img src="/images/logo-light-192.png" alt="Saubhya" width={182} height={192} loading="lazy" />
             <span>© {new Date().getFullYear()} Saubhya · Handpicked kurtis, delivered all over Nepal</span>
           </div>
         </div>

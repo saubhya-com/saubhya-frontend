@@ -4,3 +4,12 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Content-Security-Policy: frame-ancestors 'none'
   X-Frame-Options: DENY
+
+# photos, thumbs and fonts: 30 days in browsers and at the Cloudflare edge (default was 4 h, so most Nepal visitors
+# missed the edge cache). Page URLs carry ?v=<hash>; 30 days, not a year, because JSON-LD/OG link them without it.
+/images/hq/*
+  Cache-Control: public, max-age=2592000
+/images/thumbs/*
+  Cache-Control: public, max-age=2592000
+/fonts/*
+  Cache-Control: public, max-age=2592000

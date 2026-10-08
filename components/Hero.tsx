@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLoaded } from "./AfterLoad";
 
 type Slide = { pic: ReactNode; name: string };
 
@@ -10,16 +11,9 @@ export default function Hero({ slides, children }: { slides: Slide[]; children: 
   const [tick, setTick] = useState(0); // bumped on manual moves so the 5 s timer restarts
   // slides 2+ sit in the viewport (just at opacity 0), so their lazy imgs would load at once and slow the first
   // photo, the page's LCP; they're only rendered after the window load event
-  const [loaded, setLoaded] = useState(false);
+  const loaded = useLoaded();
   const x0 = useRef<number | null>(null);
   const go = (n: number) => { setI((n + slides.length) % slides.length); setTick(t => t + 1); };
-
-  useEffect(() => {
-    if (document.readyState === "complete") return setLoaded(true);
-    const on = () => setLoaded(true);
-    addEventListener("load", on);
-    return () => removeEventListener("load", on);
-  }, []);
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

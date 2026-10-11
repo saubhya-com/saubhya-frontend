@@ -15,6 +15,7 @@ export const DESCRIPTION =
 export const wa = (text: string) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 export const WA_HELLO = wa("Hi Saubhya");
 export const WA_ASK = wa("Hi Saubhya, I'd like to know a kurti's price.");
+export const [IG, TT] = SAME_AS;
 
 type KurtiRow = { slug: string; name: string; colour: string; detail: string; img: string; hq: string; ig: string };
 export type Kurti = KurtiRow & { title: string; desc: string; alt: string; thumb: string; photo: string };
@@ -34,6 +35,9 @@ export const kurtis: Kurti[] = (kurtiRows as KurtiRow[]).map(k => ({
   thumb: `images/thumbs/${k.slug}.webp`,
   photo: `${k.hq}-front`,
 }));
+
+// WhatsApp opens with the price question for that kurti written; the Instagram link tells us which piece she means
+export const price = (k: Kurti) => wa(`Hi Saubhya, I'd like the price of this kurti: ${k.name}\n${k.ig}`);
 
 // Only claims from .claude/skills/saubhya/references/claims.md. No prices, no delivery charge/time, no exchange.
 export const FAQ: [string, string][] = [

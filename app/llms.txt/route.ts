@@ -3,7 +3,7 @@ import { FAQ, HOW_TO, PHONE, SAME_AS, SITE, WA, kurtis } from "@/data/site";
 export const dynamic = "force-static";
 
 export function GET() {
-  const kurtiLines = kurtis.map(k => `- [${k.title}](${SITE}/#${k.slug}): ${k.desc}`).join("\n");
+  const kurtiLines = kurtis.map(k => `- [${k.title}](${SITE}/kurti/${k.slug}): ${k.desc}`).join("\n");
   const orderLines = HOW_TO.map(([name, text], i) => `${i + 1}. **${name}.** ${text}`).join("\n");
   const faqLines = FAQ.map(([q, a]) => `### ${q}\n${a}`).join("\n\n");
   const body = `# Saubhya

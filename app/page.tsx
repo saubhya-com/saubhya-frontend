@@ -1,24 +1,29 @@
 import { preload } from "react-dom";
-import { DESCRIPTION, FAQ, HOW_TO, PHONE, REVIEWS, SAME_AS, SITE, SLIDES, WA_HELLO, kurtis, wa, type Kurti } from "@/data/site";
+import { DESCRIPTION, FAQ, HOW_TO, IG, PHONE, REVIEWS, SAME_AS, SITE, SLIDES, TT, WA_ASK, WA_HELLO, kurtis, price, type Kurti } from "@/data/site";
 import { Icon, Pic, srcset, ver } from "@/components/Pic";
 import Hero from "@/components/Hero";
 import ContactForm from "@/components/ContactForm";
 import ScratchCard from "@/components/ScratchCard";
 import AutoScroll from "@/components/AutoScroll";
 import AfterLoad from "@/components/AfterLoad";
+import StickyAsk from "@/components/StickyAsk";
+import { SiteFooter, SiteHeader, Sprite, WaDot, ext } from "@/components/Chrome";
 
-const IG = "https://www.instagram.com/saubhya.np";
-const TT = "https://www.tiktok.com/@saubhya.np";
 // the gliding photo strip in the Instagram section: our own HD shots, each opens that kurti's Instagram post
+// (the only photos that still do: every other kurti photo opens WhatsApp with that kurti's price question ready)
 const REEL = [
   ["purple-tonal-kurti-outdoor", "Purple Tonal"], ["blush-lilac-kurti-smile", "Blush Lilac"], ["navy-garden-kurti", "Navy Garden"],
   ["mauve-yoke-kurti", "Mauve Yoke"], ["royal-blue-tonal-kurti-hero", "Royal Blue Tonal"], ["lilac-vine-kurti", "Lilac Vine"],
 ] as const;
 // the hero frame is min(86%, 440px) on phones and at most 520px on desktop (globals.css .hero-frame)
 const HERO_SIZES = "(max-width: 900px) min(86vw, 440px), 520px";
-const ext = { target: "_blank", rel: "noopener" } as const;
-const ig = (slug: string) => kurtis.find(k => k.slug === slug)?.ig ?? IG;
+const ask = (name: string) => { const k = kurtis.find(k => k.name === name); return k ? price(k) : WA_ASK; };
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+// shown above the kurti grid: the answers people open the FAQ for (fabric, size, payment, delivery) and one customer DM,
+// because only 17% of visitors scroll as far as the FAQ and 37% as far as the reviews (Clarity scroll map, Oct 2026).
+// Same claims as data/site.ts FAQ, nothing new.
+const FACTS = ["Cotton viscose", "Usually bust 38 to 46", "Part cash on delivery", "Delivery all over Nepal"];
+const TOP_REVIEW = (REVIEWS.find(([text]) => text.startsWith("These kurtis are so soft")) ?? REVIEWS[0])[0];
 
 function jsonLd() {
   const graph = [
@@ -43,7 +48,7 @@ function jsonLd() {
     { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "Saubhya", inLanguage: "en-NP", publisher: { "@id": `${SITE}/#store` } },
     {
       "@type": "WebPage", "@id": `${SITE}/#webpage`, url: `${SITE}/`,
-      name: "Kurti in Nepal: Handpicked Cotton Kurtis & Kurti Sets | Saubhya",
+      name: "Kurti in Nepal: Handpicked Cotton Kurtis & Sets | Saubhya",
       isPartOf: { "@id": `${SITE}/#website` }, about: { "@id": `${SITE}/#store` },
       primaryImageOfPage: `${SITE}/images/hq/purple-tonal-kurti-outdoor.jpg`, inLanguage: "en-NP",
       description: DESCRIPTION,
@@ -56,7 +61,7 @@ function jsonLd() {
       "@type": "ItemList", name: "Saubhya embroidered short kurtis", numberOfItems: kurtis.length,
       itemListElement: kurtis.map((k, i) => ({
         "@type": "ListItem", position: i + 1, item: {
-          "@type": "Product", "@id": `${SITE}/#${k.slug}`, name: k.title, url: `${SITE}/#${k.slug}`,
+          "@type": "Product", "@id": `${SITE}/kurti/${k.slug}#product`, name: k.title, url: `${SITE}/kurti/${k.slug}`,
           image: `${SITE}/${k.img}`, description: k.desc, color: k.colour, material: "Cotton viscose",
           category: "Clothing > Kurtis", brand: { "@type": "Brand", name: "Saubhya" },
         },
@@ -78,20 +83,6 @@ function jsonLd() {
 
 const CardImg = ({ k }: { k: Kurti }) => <Pic name={k.photo} alt={k.alt} sizes="(min-width: 900px) 33vw, 50vw" />;
 
-function Sprite() {
-  return (
-    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
-      <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.07c0 2 .52 3.95 1.52 5.67L.6 23.6l6-1.57a11.33 11.33 0 0 0 5.43 1.38h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.03" /></symbol>
-      <symbol id="user" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12.2a4.6 4.6 0 1 0 0-9.2 4.6 4.6 0 0 0 0 9.2Zm0 2.1c-4.4 0-8.3 2.3-8.3 5.3V21h16.6v-1.4c0-3-3.9-5.3-8.3-5.3Z" /></symbol>
-      <symbol id="ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="2" d="M7 2.5h10A4.5 4.5 0 0 1 21.5 7v10a4.5 4.5 0 0 1-4.5 4.5H7A4.5 4.5 0 0 1 2.5 17V7A4.5 4.5 0 0 1 7 2.5Z" /><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" /></symbol>
-      <symbol id="tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7Z" /></symbol>
-      <symbol id="arrow" viewBox="0 0 16 16"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.4" /></symbol>
-      <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.2 0 3.7 1.2 5.1 3 1.4-1.8 2.9-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21Z" /></symbol>
-      <symbol id="close" viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" strokeWidth="1.4" /></symbol>
-    </svg>
-  );
-}
-
 export default function Page() {
   const first = SLIDES[0].pic;
   // same srcset + sizes as the hero <img>, so the browser preloads the exact file the page then uses
@@ -102,27 +93,16 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd() }} />
       <Sprite />
-
-      <header id="hdr" className="on-plum">
-        <div className="wrap">
-          <a className="brand" href="/" aria-label="Saubhya home"><img src="/images/logo-dark-192.png" alt="Saubhya logo" width={182} height={192} /></a>
-          <nav aria-label="Main">
-            <a href="#collection">Shop</a>
-            <a href="#lookbook">Lookbook</a>
-            <a href="#faq">FAQ</a>
-            <a className="wa-link" href="#contact"><Icon id="wa" />Order now</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main id="top">
-        <Hero slides={SLIDES.map((s, n) => ({ name: s.name, pic: <Pic name={s.pic} alt={s.alt} sizes={HERO_SIZES} eager={n === 0} /> }))}>
+        <Hero slides={SLIDES.map((s, n) => ({ name: s.name, href: ask(s.name), pic: <Pic name={s.pic} alt={s.alt} sizes={HERO_SIZES} eager={n === 0} /> }))}>
           <p className="display">Just <span className="script">You.</span></p>
           <h1>Premium embroidery kurtis from Nepal</h1>
           <p className="sub">Handpicked, one at a time. Shipping all over Nepal.</p>
           <div className="ctas">
-            <a className="btn btn-wa" href="#contact"><Icon id="wa" />Message us</a>
-            <a className="more" href="#collection">See the collection <Icon id="arrow" /></a>
+            <a className="btn btn-main" href="#collection">See the collection <Icon id="arrow" /></a>
+            <a className="more" href={WA_ASK} {...ext}><Icon id="wa" />Ask the price on WhatsApp</a>
           </div>
         </Hero>
 
@@ -133,29 +113,12 @@ export default function Page() {
               <p className="lede">You don&apos;t need an occasion to look good. At home, at the office, out for tea.</p>
             </div>
             <div className="look">
-              <figure><a href={ig("purple-tonal")} {...ext} aria-label="Purple Tonal on Instagram"><AfterLoad><Pic name="purple-tonal-kurti-gate-front" alt="Purple embroidered cotton kurti, worn by a garden gate" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad></a><figcaption>Purple Tonal</figcaption></figure>
-              <figure><a href={ig("lilac-vine")} {...ext} aria-label="Lilac Vine on Instagram"><AfterLoad><Pic name="lilac-vine-kurti-front" alt="Lilac kurti with grey-mauve embroidery and side vine panels, worn in a garden" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad></a><figcaption>Lilac Vine</figcaption></figure>
-              <figure><a href={ig("navy-garden")} {...ext} aria-label="Navy Garden on Instagram"><AfterLoad><Pic name="navy-garden-kurti-front" alt="Navy kurti with multicolour floral embroidery and balloon sleeves" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad></a><figcaption>Navy Garden</figcaption></figure>
-              <figure><a href={ig("blue-notch")} {...ext} aria-label="Blue Notch on Instagram"><AfterLoad><Pic name="blue-notch-kurti-front" alt="Blue kurti with white embroidery and a notch neck" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad></a><figcaption>Blue Notch</figcaption></figure>
+              <figure><a href={ask("Purple Tonal")} {...ext} aria-label="Ask the price of Purple Tonal on WhatsApp"><AfterLoad><Pic name="purple-tonal-kurti-gate-front" alt="Purple embroidered cotton kurti, worn by a garden gate" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Purple Tonal</figcaption></figure>
+              <figure><a href={ask("Lilac Vine")} {...ext} aria-label="Ask the price of Lilac Vine on WhatsApp"><AfterLoad><Pic name="lilac-vine-kurti-front" alt="Lilac kurti with grey-mauve embroidery and side vine panels, worn in a garden" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Lilac Vine</figcaption></figure>
+              <figure><a href={ask("Navy Garden")} {...ext} aria-label="Ask the price of Navy Garden on WhatsApp"><AfterLoad><Pic name="navy-garden-kurti-front" alt="Navy kurti with multicolour floral embroidery and balloon sleeves" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Navy Garden</figcaption></figure>
+              <figure><a href={ask("Blue Notch")} {...ext} aria-label="Ask the price of Blue Notch on WhatsApp"><AfterLoad><Pic name="blue-notch-kurti-front" alt="Blue kurti with white embroidery and a notch neck" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Blue Notch</figcaption></figure>
             </div>
             <AutoScroll target=".look" />
-          </div>
-        </section>
-
-        <section className="detail" aria-labelledby="detail-h">
-          <div className="wrap">
-            <figure><AfterLoad><Pic name="blush-lilac-kurti-smile-front" alt="Blush lilac cotton kurti with pink floral embroidery on the notch neck and cuffs" sizes="(min-width: 900px) 45vw, 100vw" /></AfterLoad></figure>
-            <div>
-              <h2 id="detail-h">Looks dressy. Feels <em>effortless</em>.</h2>
-              <p className="lede">Light and soft for a full day, pretty enough for the office.</p>
-              <dl className="facts">
-                <div><dt>Cotton viscose</dt><dd>Light, soft, breathable</dd></div>
-                <div><dt>Doesn&apos;t fade</dt><dd>Doesn&apos;t shrink either</dd></div>
-                <div><dt>Relaxed fit</dt><dd>Flowy, full day comfortable</dd></div>
-                <div><dt>Kurti or set</dt><dd>With plazo or pants</dd></div>
-              </dl>
-              <a className="more" href="#collection">See the collection <Icon id="arrow" /></a>
-            </div>
           </div>
         </section>
 
@@ -163,16 +126,20 @@ export default function Page() {
           <div className="wrap">
             <div className="head">
               <h2 id="collection-h">Embroidered short kurtis</h2>
-              <p className="lede">Kurti only, kurti + plazo, or kurti + pants set. Want the price? Send us a DM.</p>
+              <p className="lede">Kurti only, kurti + plazo, or kurti + pants set. Want the price? Tap a kurti and ask us on WhatsApp.</p>
+            </div>
+            <div className="assure">
+              <ul className="chips">{FACTS.map(f => <li key={f}>{f}</li>)}</ul>
+              <p className="say">&ldquo;{TOP_REVIEW}&rdquo;<span>Saubhya customer, Instagram DM · <a href="#reviews">More reviews</a></span></p>
             </div>
             <div className="grid">
               {kurtis.map(k => (
                 <article className="card" id={k.slug} key={k.slug}>
-                  <a className="ph" href={k.ig} {...ext} aria-label={`${k.name} on Instagram`}><CardImg k={k} /></a>
-                  <h3>{k.name}</h3>
+                  <a className="ph" href={price(k)} {...ext} aria-label={`Ask the price of ${k.name} on WhatsApp`}><CardImg k={k} /><WaDot /></a>
+                  <h3><a href={`/kurti/${k.slug}`}>{k.name}</a></h3>
                   <p>{cap(k.colour)}, {k.detail}</p>
-                  <a className="more" href={wa(`Hi Saubhya, I'd like the price of this kurti: ${k.name}\n${k.ig}`)} {...ext}>
-                    Ask the price<span className="sr"> about {k.name}</span> <Icon id="arrow" />
+                  <a className="btn btn-wa ask" href={price(k)} {...ext}>
+                    <Icon id="wa" />Ask price<span className="sr"> of {k.name}</span>
                   </a>
                 </article>
               ))}
@@ -208,6 +175,25 @@ export default function Page() {
           </div>
         </section>
 
+        {/* below the collection and reviews: above them it was the least-read screen on the page and 7% of visitors
+            left in it before reaching a single kurti (Clarity attention + scroll maps, Oct 2026) */}
+        <section className="detail" aria-labelledby="detail-h">
+          <div className="wrap">
+            <figure><a href={ask("Blush Lilac")} {...ext} aria-label="Ask the price of Blush Lilac on WhatsApp"><AfterLoad><Pic name="blush-lilac-kurti-smile-front" alt="Blush lilac cotton kurti with pink floral embroidery on the notch neck and cuffs" sizes="(min-width: 900px) 45vw, 100vw" /></AfterLoad><WaDot /></a></figure>
+            <div>
+              <h2 id="detail-h">Looks dressy. Feels <em>effortless</em>.</h2>
+              <p className="lede">Light and soft for a full day, pretty enough for the office.</p>
+              <dl className="facts">
+                <div><dt>Cotton viscose</dt><dd>Light, soft, breathable</dd></div>
+                <div><dt>Doesn&apos;t fade</dt><dd>Doesn&apos;t shrink either</dd></div>
+                <div><dt>Relaxed fit</dt><dd>Flowy, full day comfortable</dd></div>
+                <div><dt>Kurti or set</dt><dd>With plazo or pants</dd></div>
+              </dl>
+              <a className="more" href={ask("Blush Lilac")} {...ext}>Ask the price of this kurti <Icon id="arrow" /></a>
+            </div>
+          </div>
+        </section>
+
         <section className="about" id="about" aria-labelledby="about-h">
           <div className="wrap">
             {/* the brand mark, cut HD from ~/Documents/Saubhya/logo/logo_white_bg.png */}
@@ -220,8 +206,11 @@ export default function Page() {
             <div>
               <h2 id="about-h">What is <span className="script">Saubhya?</span></h2>
               <p className="first">A Nepali kurti brand for handpicked, embroidered short kurtis and kurti sets you wear every day, to the office and out, delivered all over Nepal.</p>
-              <p>Every piece is picked one at a time for one detail: the embroidery, the fabric, or how it sits. Most of our kurtis are light, breathable cotton viscose with a relaxed, flowy fit. They don&apos;t fade and don&apos;t shrink after washing. Made for wearing again and again, not for one party.</p>
-              <p>Buy a kurti on its own, as a kurti + plazo set, or as a kurti + pants set. We also carry Pakistani 3-piece sets and mul cotton 3-piece sets. Order on WhatsApp, <a href={IG} {...ext}>Instagram</a> or <a href={TT} {...ext}>TikTok</a>.</p>
+              <details>
+                <summary>More about Saubhya</summary>
+                <p>Every piece is picked one at a time for one detail: the embroidery, the fabric, or how it sits. Most of our kurtis are light, breathable cotton viscose with a relaxed, flowy fit. They don&apos;t fade and don&apos;t shrink after washing. Made for wearing again and again, not for one party.</p>
+                <p>Buy a kurti on its own, as a kurti + plazo set, or as a kurti + pants set. We also carry Pakistani 3-piece sets and mul cotton 3-piece sets. Order on WhatsApp, <a href={IG} {...ext}>Instagram</a> or <a href={TT} {...ext}>TikTok</a>.</p>
+              </details>
               <ul className="pillars">
                 <li><b>Handpicked</b><span>One piece at a time</span></li>
                 <li><b>Cotton viscose</b><span>No fading, no shrinking</span></li>
@@ -323,23 +312,8 @@ export default function Page() {
         </section>
       </main>
 
-      <footer className="on-dark">
-        <div className="wrap">
-          <div className="foot-top">
-            <p className="display">Premium embroidery <span className="script">kurtis.</span></p>
-            <div className="foot-links">
-              <a href={IG} {...ext}>Instagram</a>
-              <a href={TT} {...ext}>TikTok</a>
-              <a href="#contact">WhatsApp</a>
-            </div>
-          </div>
-          <div className="foot-bot">
-            <img src="/images/logo-light-192.png" alt="Saubhya" width={182} height={192} loading="lazy" />
-            <span>© {new Date().getFullYear()} Saubhya · Handpicked kurtis, delivered all over Nepal</span>
-          </div>
-        </div>
-      </footer>
-
+      <SiteFooter />
+      <StickyAsk href={WA_ASK} />
       <ScratchCard bg={<Pic name="purple-tonal-kurti-gate-front" alt="" sizes="40vw" />} />
     </>
   );

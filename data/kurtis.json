@@ -18,24 +18,6 @@
     "ig": "https://www.instagram.com/p/DeCTHhBIfRy/"
   },
   {
-    "slug": "blush-lilac",
-    "name": "Blush Lilac",
-    "colour": "light pink-lilac",
-    "detail": "pink floral embroidery, notch neck, bell sleeves",
-    "img": "images/hq/blush-lilac-kurti-smile-front.jpg",
-    "hq": "blush-lilac-kurti-smile",
-    "ig": "https://www.instagram.com/p/Dd9NwP_pLPL/"
-  },
-  {
-    "slug": "mauve-yoke",
-    "name": "Mauve Yoke",
-    "colour": "mauve dusty pink",
-    "detail": "pink-gold floral yoke embroidery, bell sleeves",
-    "img": "images/hq/mauve-yoke-kurti-front.jpg",
-    "hq": "mauve-yoke-kurti",
-    "ig": "https://www.instagram.com/p/Dd_7FELp5be/"
-  },
-  {
     "slug": "navy-garden",
     "name": "Navy Garden",
     "colour": "navy",
@@ -43,6 +25,24 @@
     "img": "images/hq/navy-garden-kurti-front.jpg",
     "hq": "navy-garden-kurti",
     "ig": "https://www.instagram.com/p/DeA7KYHovWU/"
+  },
+  {
+    "slug": "blue-notch",
+    "name": "Blue Notch",
+    "colour": "blue",
+    "detail": "white embroidery, notch neck",
+    "img": "images/hq/blue-notch-kurti-front.jpg",
+    "hq": "blue-notch-kurti",
+    "ig": "https://www.instagram.com/p/Dd_mKKJo23F/"
+  },
+  {
+    "slug": "blush-lilac",
+    "name": "Blush Lilac",
+    "colour": "light pink-lilac",
+    "detail": "pink floral embroidery, notch neck, bell sleeves",
+    "img": "images/hq/blush-lilac-kurti-smile-front.jpg",
+    "hq": "blush-lilac-kurti-smile",
+    "ig": "https://www.instagram.com/p/Dd9NwP_pLPL/"
   },
   {
     "slug": "royal-blue-tonal",
@@ -54,12 +54,12 @@
     "ig": "https://www.instagram.com/p/Dd85ySYoOfv/"
   },
   {
-    "slug": "blue-notch",
-    "name": "Blue Notch",
-    "colour": "blue",
-    "detail": "white embroidery, notch neck",
-    "img": "images/hq/blue-notch-kurti-front.jpg",
-    "hq": "blue-notch-kurti",
-    "ig": "https://www.instagram.com/p/Dd_mKKJo23F/"
+    "slug": "mauve-yoke",
+    "name": "Mauve Yoke",
+    "colour": "mauve dusty pink",
+    "detail": "pink-gold floral yoke embroidery, bell sleeves",
+    "img": "images/hq/mauve-yoke-kurti-front.jpg",
+    "hq": "mauve-yoke-kurti",
+    "ig": "https://www.instagram.com/p/Dd_7FELp5be/"
   }
 ]

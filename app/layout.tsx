@@ -34,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-NP" suppressHydrationWarning>
       <head>
+      <meta name="google-site-verification" content="VmoCfQlhnUw3XJljhqo3SToVE3YuxPLSoPlYLwCv7pQ" />
         <link rel="preload" as="font" type="font/woff2" href="/fonts/bodoni-moda-500-latin.woff2" crossOrigin="" />
         <link rel="preload" as="font" type="font/woff2" href="/fonts/mukta-400-latin.woff2" crossOrigin="" />
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />

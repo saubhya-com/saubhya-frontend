@@ -3,7 +3,7 @@ import { useEffect, useRef, type FormEvent } from "react";
 import { WA } from "@/data/site";
 import { track } from "./Analytics";
 
-type Option = { slug: string; name: string; ig: string; thumb: string };
+type Option = { slug: string; name: string; ig?: string; thumb: string };
 
 // Contact form -> opens WhatsApp with the message filled in; the visitor still taps send.
 export default function ContactForm({ options }: { options: Option[] }) {
@@ -30,7 +30,7 @@ export default function ContactForm({ options }: { options: Option[] }) {
     const val = (k: string) => String(f.get(k) ?? "").trim();
     const opt = form.querySelector<HTMLInputElement>('input[name="kurti"]:checked');
     const lines = ["Hi Saubhya", `Name: ${val("name")}`];
-    if (opt?.value) lines.push(`Kurti: ${opt.dataset.name} ${opt.value}`);
+    if (opt?.value) lines.push(`Kurti: ${opt.dataset.name}${opt.value.startsWith("http") ? ` ${opt.value}` : ""}`);
     if (val("type")) lines.push(`Looking for: ${val("type")}`);
     if (val("bust")) lines.push(`Bust: ${val("bust")} inch`);
     if (val("message")) lines.push("", val("message"));
@@ -49,7 +49,7 @@ export default function ContactForm({ options }: { options: Option[] }) {
         <div className="picks">
           {options.map(k => (
             <label className="pick" key={k.slug}>
-              <input type="radio" name="kurti" value={k.ig} data-name={k.name} />
+              <input type="radio" name="kurti" value={k.ig ?? k.slug} data-name={k.name} />
               <img src={k.thumb} alt="" width={240} height={360} loading="lazy" decoding="async" />
               <span>{k.name}</span>
             </label>

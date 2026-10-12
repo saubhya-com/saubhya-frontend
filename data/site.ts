@@ -17,7 +17,7 @@ export const WA_HELLO = wa("Hi Saubhya");
 export const WA_ASK = wa("Hi Saubhya, I'd like to know a kurti's price.");
 export const [IG, TT] = SAME_AS;
 
-type KurtiRow = { slug: string; name: string; colour: string; detail: string; img: string; hq: string; ig: string };
+type KurtiRow = { slug: string; name: string; colour: string; detail: string; img: string; hq: string; ig?: string; soldOut?: boolean };
 export type Kurti = KurtiRow & { title: string; desc: string; alt: string; thumb: string; photo: string };
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -37,7 +37,7 @@ export const kurtis: Kurti[] = (kurtiRows as KurtiRow[]).map(k => ({
 }));
 
 // WhatsApp opens with the price question for that kurti written; the Instagram link tells us which piece she means
-export const price = (k: Kurti) => wa(`Hi Saubhya, I'd like the price of this kurti: ${k.name}\n${k.ig}`);
+export const price = (k: Kurti) => wa(`Hi Saubhya, I'd like the price of this kurti: ${k.name}${k.ig ? `\n${k.ig}` : ""}`);
 
 // Only claims from .claude/skills/saubhya/references/claims.md. No prices, no delivery charge/time, no exchange.
 export const FAQ: [string, string][] = [
@@ -107,6 +107,5 @@ export const SLIDES = [
   { pic: "blush-lilac-kurti-smile-front", name: "Blush Lilac", alt: "Light pink-lilac kurti with pink floral embroidery, notch neck and bell sleeves, Saubhya Nepal" },
   { pic: "mauve-yoke-kurti-front", name: "Mauve Yoke", alt: "Mauve kurti with pink-gold floral yoke embroidery and bell sleeves" },
   { pic: "lilac-vine-kurti-front", name: "Lilac Vine", alt: "Lilac kurti with grey-mauve embroidery and side vine panels" },
-  { pic: "blue-notch-kurti-front", name: "Blue Notch", alt: "Blue kurti with white embroidery and a notch neck" },
   { pic: "royal-blue-tonal-kurti-pose-front", name: "Royal Blue Tonal", alt: "Smiling woman in a royal blue kurti with light blue tonal embroidery and white pants" },
 ];

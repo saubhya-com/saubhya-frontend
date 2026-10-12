@@ -6,6 +6,7 @@ import { Icon } from "./Pic";
 export const ext = { target: "_blank", rel: "noopener" } as const;
 
 // green WhatsApp badge on a photo, so it is clear before the tap that the photo opens WhatsApp
+export const SoldOut = () => <span className="sold-out">Sold out</span>;
 export const WaDot = () => <span className="wa-dot" aria-hidden="true"><Icon id="wa" /></span>;
 
 export function Sprite() {

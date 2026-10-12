@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { FAQ, SITE, kurtis, price } from "@/data/site";
+import { FAQ, SITE, kurtis, price, wa } from "@/data/site";
 import { Icon, Pic } from "@/components/Pic";
 import StickyAsk from "@/components/StickyAsk";
-import { SiteFooter, SiteHeader, Sprite, WaDot, ext } from "@/components/Chrome";
+import { SiteFooter, SiteHeader, SoldOut, Sprite, WaDot, ext } from "@/components/Chrome";
 
 // One page per kurti (data/kurtis.json), so each piece has its own URL, title and Product data for Google and for
 // answer engines; the home page only had #anchors. Same claims as the home page FAQ, nothing new, no prices.
@@ -42,7 +42,7 @@ export default async function KurtiPage({ params }: Props) {
       {
         "@type": "Product", "@id": `${url}#product`, name: k.title, url, image: `${SITE}/${k.img}`, description: k.desc,
         color: k.colour, material: "Cotton viscose", category: "Clothing > Kurtis",
-        brand: { "@type": "Brand", name: "Saubhya" }, audience: { "@type": "PeopleAudience", suggestedGender: "female" },
+        brand: { "@type": "Brand", name: "Saubhya" }, ...(k.soldOut && { offers: { "@type": "Offer", availability: "https://schema.org/SoldOut" } }), audience: { "@type": "PeopleAudience", suggestedGender: "female" },
       },
       {
         "@type": "BreadcrumbList", itemListElement: [
@@ -64,9 +64,11 @@ export default async function KurtiPage({ params }: Props) {
         <section className="detail" id="kurti" aria-labelledby="kurti-h">
           <div className="wrap">
             <figure>
-              <a href={price(k)} {...ext} aria-label={`Ask the price of ${k.name} on WhatsApp`}>
-                <Pic name={k.photo} alt={k.alt} sizes="(min-width: 900px) 45vw, 100vw" eager /><WaDot />
-              </a>
+              {k.soldOut
+                ? <><Pic name={k.photo} alt={k.alt} sizes="(min-width: 900px) 45vw, 100vw" eager /><SoldOut /></>
+                : <a href={price(k)} {...ext} aria-label={`Ask the price of ${k.name} on WhatsApp`}>
+                    <Pic name={k.photo} alt={k.alt} sizes="(min-width: 900px) 45vw, 100vw" eager /><WaDot />
+                  </a>}
             </figure>
             <div>
               {/* a <p>, not <nav>: the header's "nav a" rules hide nav links on phones */}
@@ -84,8 +86,10 @@ export default async function KurtiPage({ params }: Props) {
                 <div><dt>Payment</dt><dd>Part in advance, the rest on delivery</dd></div>
               </dl>
               <div className="ctas">
-                <a className="btn btn-wa" href={price(k)} {...ext}><Icon id="wa" />Ask the price on WhatsApp</a>
-                <a className="more" href={k.ig} {...ext}>See it on Instagram <Icon id="arrow" /></a>
+                {k.soldOut
+                  ? <a className="btn btn-wa" href={wa(`Hi Saubhya, ${k.name} is sold out. Do you have something similar?`)} {...ext}><Icon id="wa" />Ask for something similar</a>
+                  : <a className="btn btn-wa" href={price(k)} {...ext}><Icon id="wa" />Ask the price on WhatsApp</a>}
+                {k.ig && <a className="more" href={k.ig} {...ext}>See it on Instagram <Icon id="arrow" /></a>}
               </div>
             </div>
           </div>
@@ -112,7 +116,7 @@ export default async function KurtiPage({ params }: Props) {
               {kurtis.filter(o => o.slug !== k.slug).map(o => (
                 <article className="card" key={o.slug}>
                   <a className="ph" href={`/kurti/${o.slug}`} aria-label={o.title}>
-                    <Pic name={o.photo} alt={o.alt} sizes="(min-width: 900px) 33vw, 50vw" />
+                    <Pic name={o.photo} alt={o.alt} sizes="(min-width: 900px) 33vw, 50vw" />{o.soldOut && <SoldOut />}
                   </a>
                   <h3><a href={`/kurti/${o.slug}`}>{o.name}</a></h3>
                   <p>{cap(o.colour)}, {o.detail}</p>
@@ -124,7 +128,7 @@ export default async function KurtiPage({ params }: Props) {
       </main>
 
       <SiteFooter home={false} />
-      <StickyAsk href={price(k)} hide="#kurti .ctas, footer" />
+      <StickyAsk href={k.soldOut ? wa(`Hi Saubhya, ${k.name} is sold out. Do you have something similar?`) : price(k)} hide="#kurti .ctas, footer" />
     </>
   );
 }

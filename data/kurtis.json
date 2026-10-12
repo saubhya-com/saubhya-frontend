@@ -33,7 +33,8 @@
     "detail": "white embroidery, notch neck",
     "img": "images/hq/blue-notch-kurti-front.jpg",
     "hq": "blue-notch-kurti",
-    "ig": "https://www.instagram.com/p/Dd_mKKJo23F/"
+    "ig": "https://www.instagram.com/p/Dd_mKKJo23F/",
+    "soldOut": true
   },
   {
     "slug": "blush-lilac",
@@ -61,5 +62,29 @@
     "img": "images/hq/mauve-yoke-kurti-front.jpg",
     "hq": "mauve-yoke-kurti",
     "ig": "https://www.instagram.com/p/Dd_7FELp5be/"
+  },
+  {
+    "slug": "maroon-border",
+    "name": "Maroon Border",
+    "colour": "maroon",
+    "detail": "beige-gold embroidery down the placket and on the cuffs, mandarin collar, button front",
+    "img": "images/hq/maroon-border-kurti-front.jpg",
+    "hq": "maroon-border-kurti"
+  },
+  {
+    "slug": "navy-tulip",
+    "name": "Navy Tulip",
+    "colour": "navy",
+    "detail": "blue tulip embroidery, mandarin collar, button front, embroidered cuffs",
+    "img": "images/hq/navy-tulip-kurti-front.jpg",
+    "hq": "navy-tulip-kurti"
+  },
+  {
+    "slug": "navy-silver",
+    "name": "Navy Silver",
+    "colour": "navy",
+    "detail": "silver paisley embroidery on the yoke and sleeve borders, notch neck",
+    "img": "images/hq/navy-silver-kurti-front.jpg",
+    "hq": "navy-silver-kurti"
   }
 ]

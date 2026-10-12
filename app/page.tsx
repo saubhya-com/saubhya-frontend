@@ -7,7 +7,7 @@ import ScratchCard from "@/components/ScratchCard";
 import AutoScroll from "@/components/AutoScroll";
 import AfterLoad from "@/components/AfterLoad";
 import StickyAsk from "@/components/StickyAsk";
-import { SiteFooter, SiteHeader, Sprite, WaDot, ext } from "@/components/Chrome";
+import { SiteFooter, SiteHeader, SoldOut, Sprite, WaDot, ext } from "@/components/Chrome";
 
 // the gliding photo strip in the Instagram section: our own HD shots, each opens that kurti's Instagram post
 // (the only photos that still do: every other kurti photo opens WhatsApp with that kurti's price question ready)
@@ -116,7 +116,7 @@ export default function Page() {
               <figure><a href={ask("Purple Tonal")} {...ext} aria-label="Ask the price of Purple Tonal on WhatsApp"><AfterLoad><Pic name="purple-tonal-kurti-gate-front" alt="Purple embroidered cotton kurti, worn by a garden gate" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Purple Tonal</figcaption></figure>
               <figure><a href={ask("Lilac Vine")} {...ext} aria-label="Ask the price of Lilac Vine on WhatsApp"><AfterLoad><Pic name="lilac-vine-kurti-front" alt="Lilac kurti with grey-mauve embroidery and side vine panels, worn in a garden" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Lilac Vine</figcaption></figure>
               <figure><a href={ask("Navy Garden")} {...ext} aria-label="Ask the price of Navy Garden on WhatsApp"><AfterLoad><Pic name="navy-garden-kurti-front" alt="Navy kurti with multicolour floral embroidery and balloon sleeves" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Navy Garden</figcaption></figure>
-              <figure><a href={ask("Blue Notch")} {...ext} aria-label="Ask the price of Blue Notch on WhatsApp"><AfterLoad><Pic name="blue-notch-kurti-front" alt="Blue kurti with white embroidery and a notch neck" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Blue Notch</figcaption></figure>
+              <figure><a href={ask("Royal Blue Tonal")} {...ext} aria-label="Ask the price of Royal Blue Tonal on WhatsApp"><AfterLoad><Pic name="royal-blue-tonal-kurti-pose-front" alt="Royal blue kurti with light blue tonal embroidery, worn with white pants" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Royal Blue Tonal</figcaption></figure>
             </div>
             <AutoScroll target=".look" />
           </div>
@@ -135,12 +135,16 @@ export default function Page() {
             <div className="grid">
               {kurtis.map(k => (
                 <article className="card" id={k.slug} key={k.slug}>
-                  <a className="ph" href={price(k)} {...ext} aria-label={`Ask the price of ${k.name} on WhatsApp`}><CardImg k={k} /><WaDot /></a>
+                  {k.soldOut
+                    ? <a className="ph sold" href={`/kurti/${k.slug}`} aria-label={`${k.name}, sold out`}><CardImg k={k} /><SoldOut /></a>
+                    : <a className="ph" href={price(k)} {...ext} aria-label={`Ask the price of ${k.name} on WhatsApp`}><CardImg k={k} /><WaDot /></a>}
                   <h3><a href={`/kurti/${k.slug}`}>{k.name}</a></h3>
                   <p>{cap(k.colour)}, {k.detail}</p>
-                  <a className="btn btn-wa ask" href={price(k)} {...ext}>
-                    <Icon id="wa" />Ask price<span className="sr"> of {k.name}</span>
-                  </a>
+                  {k.soldOut
+                    ? <span className="btn ask sold-btn">Sold out</span>
+                    : <a className="btn btn-wa ask" href={price(k)} {...ext}>
+                        <Icon id="wa" />Ask price<span className="sr"> of {k.name}</span>
+                      </a>}
                 </article>
               ))}
             </div>
@@ -305,7 +309,7 @@ export default function Page() {
                 </address>
               </div>
               <div className="inner">
-                <ContactForm options={kurtis.map(({ slug, name, ig, thumb }) => ({ slug, name, ig, thumb: ver(`/${thumb}`) }))} />
+                <ContactForm options={kurtis.filter(k => !k.soldOut).map(({ slug, name, ig, thumb }) => ({ slug, name, ig, thumb: ver(`/${thumb}`) }))} />
               </div>
             </div>
           </div>

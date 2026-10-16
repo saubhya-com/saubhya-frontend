@@ -105,7 +105,7 @@ export const REVIEWS: [string, string][] = [
 export const SLIDES = [
   { pic: "purple-tonal-kurti-outdoor-front", name: "Purple Tonal", alt: "Purple cotton kurti with beige tonal embroidery on the neck, sleeves and hem" },
   { pic: "blush-lilac-kurti-smile-front", name: "Blush Lilac", alt: "Light pink-lilac kurti with pink floral embroidery, notch neck and bell sleeves, Saubhya Nepal" },
-  { pic: "mauve-yoke-kurti-front", name: "Mauve Yoke", alt: "Mauve kurti with pink-gold floral yoke embroidery and bell sleeves" },
-  { pic: "lilac-vine-kurti-front", name: "Lilac Vine", alt: "Lilac kurti with grey-mauve embroidery and side vine panels" },
+  { pic: "red-bell-kurti-front", name: "Red Bell", alt: "Red kurti with beige-gold floral embroidery, notch neck and bell sleeves" },
+  { pic: "blue-placket-kurti-front", name: "Blue Placket", alt: "Blue kurti with blue and gold floral embroidery and an embroidered front placket" },
   { pic: "royal-blue-tonal-kurti-pose-front", name: "Royal Blue Tonal", alt: "Smiling woman in a royal blue kurti with light blue tonal embroidery and white pants" },
 ];

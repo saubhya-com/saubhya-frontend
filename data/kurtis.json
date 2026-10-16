@@ -1,5 +1,29 @@
 [
   {
+    "slug": "red-bell",
+    "name": "Red Bell",
+    "colour": "red",
+    "detail": "beige-gold floral embroidery, notch neck, bell sleeves with embroidered cuffs",
+    "img": "images/hq/red-bell-kurti-front.jpg",
+    "hq": "red-bell-kurti"
+  },
+  {
+    "slug": "blue-placket",
+    "name": "Blue Placket",
+    "colour": "blue",
+    "detail": "blue and gold floral embroidery, embroidered front placket, balloon sleeves",
+    "img": "images/hq/blue-placket-kurti-front.jpg",
+    "hq": "blue-placket-kurti"
+  },
+  {
+    "slug": "coral-hem",
+    "name": "Coral Hem",
+    "colour": "red",
+    "detail": "beige floral embroidery on the neck, sleeves and hem, notch neck",
+    "img": "images/hq/coral-hem-kurti-front.jpg",
+    "hq": "coral-hem-kurti"
+  },
+  {
     "slug": "purple-tonal",
     "name": "Purple Tonal",
     "colour": "purple",
@@ -7,24 +31,6 @@
     "img": "images/hq/purple-tonal-kurti-outdoor-front.jpg",
     "hq": "purple-tonal-kurti-outdoor",
     "ig": "https://www.instagram.com/p/Dd6mWVIokgx/"
-  },
-  {
-    "slug": "lilac-vine",
-    "name": "Lilac Vine",
-    "colour": "lilac",
-    "detail": "grey-mauve embroidery with side vine panels",
-    "img": "images/hq/lilac-vine-kurti-front.jpg",
-    "hq": "lilac-vine-kurti",
-    "ig": "https://www.instagram.com/p/DeCTHhBIfRy/"
-  },
-  {
-    "slug": "navy-garden",
-    "name": "Navy Garden",
-    "colour": "navy",
-    "detail": "multicolour floral embroidery, notch neck, balloon sleeves",
-    "img": "images/hq/navy-garden-kurti-front.jpg",
-    "hq": "navy-garden-kurti",
-    "ig": "https://www.instagram.com/p/DeA7KYHovWU/"
   },
   {
     "slug": "blue-notch",
@@ -52,15 +58,6 @@
     "img": "images/hq/royal-blue-tonal-kurti-pose-front.jpg",
     "hq": "royal-blue-tonal-kurti-pose",
     "ig": "https://www.instagram.com/p/Dd85ySYoOfv/"
-  },
-  {
-    "slug": "mauve-yoke",
-    "name": "Mauve Yoke",
-    "colour": "mauve dusty pink",
-    "detail": "pink-gold floral yoke embroidery, bell sleeves",
-    "img": "images/hq/mauve-yoke-kurti-front.jpg",
-    "hq": "mauve-yoke-kurti",
-    "ig": "https://www.instagram.com/p/Dd_7FELp5be/"
   },
   {
     "slug": "maroon-border",

@@ -12,8 +12,8 @@ import { SiteFooter, SiteHeader, SoldOut, Sprite, WaDot, ext } from "@/component
 // the gliding photo strip in the Instagram section: our own HD shots, each opens that kurti's Instagram post
 // (the only photos that still do: every other kurti photo opens WhatsApp with that kurti's price question ready)
 const REEL = [
-  ["purple-tonal-kurti-outdoor", "Purple Tonal"], ["blush-lilac-kurti-smile", "Blush Lilac"], ["navy-garden-kurti", "Navy Garden"],
-  ["mauve-yoke-kurti", "Mauve Yoke"], ["royal-blue-tonal-kurti-hero", "Royal Blue Tonal"], ["lilac-vine-kurti", "Lilac Vine"],
+  ["red-bell-kurti-front", "Red Bell"], ["purple-tonal-kurti-outdoor", "Purple Tonal"], ["blue-placket-kurti-front", "Blue Placket"],
+  ["blush-lilac-kurti-smile", "Blush Lilac"], ["coral-hem-kurti-front", "Coral Hem"], ["royal-blue-tonal-kurti-hero", "Royal Blue Tonal"],
 ] as const;
 // the hero frame is min(86%, 440px) on phones and at most 520px on desktop (globals.css .hero-frame)
 const HERO_SIZES = "(max-width: 900px) min(86vw, 440px), 520px";
@@ -114,8 +114,8 @@ export default function Page() {
             </div>
             <div className="look">
               <figure><a href={ask("Purple Tonal")} {...ext} aria-label="Ask the price of Purple Tonal on WhatsApp"><AfterLoad><Pic name="purple-tonal-kurti-gate-front" alt="Purple embroidered cotton kurti, worn by a garden gate" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Purple Tonal</figcaption></figure>
-              <figure><a href={ask("Lilac Vine")} {...ext} aria-label="Ask the price of Lilac Vine on WhatsApp"><AfterLoad><Pic name="lilac-vine-kurti-front" alt="Lilac kurti with grey-mauve embroidery and side vine panels, worn in a garden" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Lilac Vine</figcaption></figure>
-              <figure><a href={ask("Navy Garden")} {...ext} aria-label="Ask the price of Navy Garden on WhatsApp"><AfterLoad><Pic name="navy-garden-kurti-front" alt="Navy kurti with multicolour floral embroidery and balloon sleeves" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Navy Garden</figcaption></figure>
+              <figure><a href={ask("Red Bell")} {...ext} aria-label="Ask the price of Red Bell on WhatsApp"><AfterLoad><Pic name="red-bell-kurti-front" alt="Red kurti with beige-gold floral embroidery and bell sleeves" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Red Bell</figcaption></figure>
+              <figure><a href={ask("Blue Placket")} {...ext} aria-label="Ask the price of Blue Placket on WhatsApp"><AfterLoad><Pic name="blue-placket-kurti-front" alt="Blue kurti with blue and gold floral embroidery and an embroidered front placket" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Blue Placket</figcaption></figure>
               <figure><a href={ask("Royal Blue Tonal")} {...ext} aria-label="Ask the price of Royal Blue Tonal on WhatsApp"><AfterLoad><Pic name="royal-blue-tonal-kurti-pose-front" alt="Royal blue kurti with light blue tonal embroidery, worn with white pants" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Royal Blue Tonal</figcaption></figure>
             </div>
             <AutoScroll target=".look" />

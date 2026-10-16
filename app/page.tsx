@@ -13,7 +13,7 @@ import { SiteFooter, SiteHeader, SoldOut, Sprite, WaDot, ext } from "@/component
 // (the only photos that still do: every other kurti photo opens WhatsApp with that kurti's price question ready)
 const REEL = [
   ["red-bell-kurti-front", "Red Bell"], ["purple-tonal-kurti-outdoor", "Purple Tonal"], ["blue-placket-kurti-front", "Blue Placket"],
-  ["blush-lilac-kurti-smile", "Blush Lilac"], ["coral-hem-kurti-front", "Coral Hem"], ["royal-blue-tonal-kurti-hero", "Royal Blue Tonal"],
+  ["blush-lilac-kurti-smile", "Blush Lilac"], ["blue-notch-kurti", "Blue Notch"], ["royal-blue-tonal-kurti-hero", "Royal Blue Tonal"],
 ] as const;
 // the hero frame is min(86%, 440px) on phones and at most 520px on desktop (globals.css .hero-frame)
 const HERO_SIZES = "(max-width: 900px) min(86vw, 440px), 520px";

@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { FAQ, SITE, kurtis, price, wa } from "@/data/site";
 import { Icon, Pic } from "@/components/Pic";
 import StickyAsk from "@/components/StickyAsk";
+import OrderForm from "@/components/OrderForm";
+import { COPY, SIZES } from "@/data/order";
 import { SiteFooter, SiteHeader, SoldOut, Sprite, WaDot, ext } from "@/components/Chrome";
 
 // One page per kurti (data/kurtis.json), so each piece has its own URL, title and Product data for Google and for
@@ -88,12 +90,28 @@ export default async function KurtiPage({ params }: Props) {
               <div className="ctas">
                 {k.soldOut
                   ? <a className="btn btn-wa" href={wa(`Hi Saubhya, ${k.name} is sold out. Do you have something similar?`)} {...ext}><Icon id="wa" />Ask for something similar</a>
-                  : <a className="btn btn-wa" href={price(k)} {...ext}><Icon id="wa" />Ask the price on WhatsApp</a>}
+                  : <><a className="btn btn-main" href="#order">Order this kurti <Icon id="arrow" /></a>
+                      <a className="btn btn-wa" href={price(k)} {...ext}><Icon id="wa" />Ask the price on WhatsApp</a></>}
                 {k.ig && <a className="more" href={k.ig} {...ext}>See it on Instagram <Icon id="arrow" /></a>}
               </div>
             </div>
           </div>
         </section>
+
+        {/* self-serve order form (components/OrderForm.tsx); sold-out kurtis can't be ordered, so they don't get one */}
+        {!k.soldOut && (
+          <section className="order-sec" id="order" aria-labelledby="order-h">
+            <div className="wrap">
+              <div className="order-head">
+                <h2 id="order-h">{COPY.heading}</h2>
+                <p className="lede">{COPY.lede}</p>
+              </div>
+              <div className="order-box">
+                <OrderForm slug={k.slug} name={k.name} ig={k.ig} sizes={k.sizes ?? SIZES} url={url} />
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="faq" id="faq" aria-labelledby="faq-h">
           <div className="wrap">
@@ -128,7 +146,7 @@ export default async function KurtiPage({ params }: Props) {
       </main>
 
       <SiteFooter home={false} />
-      <StickyAsk href={k.soldOut ? wa(`Hi Saubhya, ${k.name} is sold out. Do you have something similar?`) : price(k)} hide="#kurti .ctas, footer" />
+      <StickyAsk href={k.soldOut ? wa(`Hi Saubhya, ${k.name} is sold out. Do you have something similar?`) : price(k)} hide="#kurti .ctas, #order, footer" />
     </>
   );
 }

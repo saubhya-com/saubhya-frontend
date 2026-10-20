@@ -17,7 +17,7 @@ export const WA_HELLO = wa("Hi Saubhya");
 export const WA_ASK = wa("Hi Saubhya, I'd like to know a kurti's price.");
 export const [IG, TT] = SAME_AS;
 
-type KurtiRow = { slug: string; name: string; colour: string; detail: string; img: string; hq: string; ig?: string; soldOut?: boolean };
+type KurtiRow = { slug: string; name: string; colour: string; detail: string; img: string; hq: string; ig?: string; soldOut?: boolean; sizes?: string[] };
 export type Kurti = KurtiRow & { title: string; desc: string; alt: string; thumb: string; photo: string };
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

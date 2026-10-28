@@ -23,8 +23,9 @@ export type Kurti = KurtiRow & { title: string; desc: string; alt: string; thumb
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // Edit kurtis.json to add/remove/rename a kurti, then run make_images.py. Every kurti needs its own photo (`hq`, a
-// master in ~/Documents/Saubhya/site_stills_1027/masters, made by tools/stills_1027.py); never the List.xlsx sheet images (Rohan, 2026-10-06). The site shows the
-// 2:3 "-front" crop: head to hem when her face looks good, cut at the neck when it doesn't. HD photos only (Rohan, 2026-10-06).
+// master in ~/Documents/Saubhya/site_stills_1028c/masters, made by tools/stills_1028.py); never the List.xlsx sheet images (Rohan, 2026-10-06). The site shows the
+// 2:3 "-front" crop: the whole kurti; her face only when she is really smiling, otherwise cut below the chin. No mic on the
+// kurti: a kurti with no clean photo stays off the site (Rohan, 2026-10-28).
 // 2026-10-28: the whole collection was replaced with the Oct 27 shoot kurtis (Rohan: "remove all and add all new ones").
 export const kurtis: Kurti[] = (kurtiRows as KurtiRow[]).map(k => ({
   ...k,
@@ -106,6 +107,6 @@ export const SLIDES = [
   { pic: "red-yoke-kurti-front", name: "Red Yoke", alt: "Smiling woman in a red kurti with a white embroidered V-yoke and white pants" },
   { pic: "ivory-rose-kurti-front", name: "Ivory Rose", alt: "Ivory kurti with pink floral embroidery on the V-neck and bell sleeves, Saubhya Nepal" },
   { pic: "navy-bloom-kurti-front", name: "Navy Bloom", alt: "Navy kurti with blue floral embroidery on the notch neck and bell sleeves" },
-  { pic: "royal-blue-gold-kurti-front", name: "Royal Blue Gold", alt: "Smiling woman in a royal blue kurti with gold and pink floral embroidery on the V-neck" },
-  { pic: "red-paisley-kurti-front", name: "Red Paisley", alt: "Red kurti with a beige paisley embroidered yoke and bell sleeves" },
+  { pic: "plum-star-kurti-front", name: "Plum Star", alt: "Plum kurti with white star embroidery on the yoke, worn with white pants" },
+  { pic: "ivory-notch-kurti-front", name: "Ivory Notch", alt: "Ivory kurti with pastel peach floral embroidery on the notch neck" },
 ];

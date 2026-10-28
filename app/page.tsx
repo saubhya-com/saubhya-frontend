@@ -11,8 +11,8 @@ import { SiteFooter, SiteHeader, SoldOut, Sprite, WaDot, ext } from "@/component
 // the gliding photo strip in the Instagram section: our own HD shots, each opens that kurti's Instagram post
 // (the only photos that still do: every other kurti photo opens WhatsApp with that kurti's price question ready)
 const REEL = [
-  ["red-yoke-kurti-front", "Red Yoke"], ["magenta-floral-kurti-front", "Magenta Floral"], ["navy-bloom-kurti-front", "Navy Bloom"],
-  ["mint-green-kurti-front", "Mint Green"], ["ivory-rose-kurti-front", "Ivory Rose"], ["royal-blue-gold-kurti-front", "Royal Blue Gold"],
+  ["red-yoke-kurti-front", "Red Yoke"], ["navy-bloom-kurti-front", "Navy Bloom"], ["ivory-rose-kurti-front", "Ivory Rose"],
+  ["plum-star-kurti-front", "Plum Star"], ["ivory-notch-kurti-front", "Ivory Notch"],
 ] as const;
 // the hero frame is min(86%, 440px) on phones and at most 520px on desktop (globals.css .hero-frame)
 const HERO_SIZES = "(max-width: 900px) min(86vw, 440px), 520px";
@@ -112,9 +112,9 @@ export default function Page() {
               <p className="lede">You don&apos;t need an occasion to look good. At home, at the office, out for tea.</p>
             </div>
             <div className="look">
-              <figure><a href={ask("Magenta Floral")} {...ext} aria-label="Ask the price of Magenta Floral on WhatsApp"><AfterLoad><Pic name="magenta-floral-kurti-front" alt="Magenta kurti with pink and blue floral embroidery on the notch neck" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Magenta Floral</figcaption></figure>
-              <figure><a href={ask("Lavender Floral")} {...ext} aria-label="Ask the price of Lavender Floral on WhatsApp"><AfterLoad><Pic name="lavender-floral-kurti-front" alt="Smiling woman in a lavender kurti with pink and white floral embroidery" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Lavender Floral</figcaption></figure>
-              <figure><a href={ask("Black Gold")} {...ext} aria-label="Ask the price of Black Gold on WhatsApp"><AfterLoad><Pic name="black-gold-kurti-front" alt="Black kurti with gold and pink floral embroidery on the V-neck and cuffs" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Black Gold</figcaption></figure>
+              <figure><a href={ask("Red Yoke")} {...ext} aria-label="Ask the price of Red Yoke on WhatsApp"><AfterLoad><Pic name="red-yoke-kurti-front" alt="Smiling woman in a red kurti with a white embroidered V-yoke and white pants" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Red Yoke</figcaption></figure>
+              <figure><a href={ask("Navy Bloom")} {...ext} aria-label="Ask the price of Navy Bloom on WhatsApp"><AfterLoad><Pic name="navy-bloom-kurti-front" alt="Navy kurti with blue floral embroidery on the notch neck and bell sleeves, worn with white pants" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Navy Bloom</figcaption></figure>
+              <figure><a href={ask("Ivory Rose")} {...ext} aria-label="Ask the price of Ivory Rose on WhatsApp"><AfterLoad><Pic name="ivory-rose-kurti-front" alt="Ivory kurti with pink floral embroidery on the V-neck and bell sleeves" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Ivory Rose</figcaption></figure>
               <figure><a href={ask("Plum Star")} {...ext} aria-label="Ask the price of Plum Star on WhatsApp"><AfterLoad><Pic name="plum-star-kurti-front" alt="Plum kurti with white star embroidery on the yoke, worn with white pants" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Plum Star</figcaption></figure>
             </div>
             <AutoScroll target=".look" />
@@ -182,7 +182,7 @@ export default function Page() {
             left in it before reaching a single kurti (Clarity attention + scroll maps, Oct 2026) */}
         <section className="detail" aria-labelledby="detail-h">
           <div className="wrap">
-            <figure><a href={ask("Ivory Notch")} {...ext} aria-label="Ask the price of Ivory Notch on WhatsApp"><AfterLoad><Pic name="ivory-notch-kurti-front" alt="Smiling woman in an ivory kurti with pastel peach floral embroidery on the notch neck" sizes="(min-width: 900px) 45vw, 100vw" /></AfterLoad><WaDot /></a></figure>
+            <figure><a href={ask("Ivory Notch")} {...ext} aria-label="Ask the price of Ivory Notch on WhatsApp"><AfterLoad><Pic name="ivory-notch-kurti-front" alt="Ivory kurti with pastel peach floral embroidery on the notch neck" sizes="(min-width: 900px) 45vw, 100vw" /></AfterLoad><WaDot /></a></figure>
             <div>
               <h2 id="detail-h">Looks dressy. Feels <em>effortless</em>.</h2>
               <p className="lede">Light and soft for a full day, pretty enough for the office.</p>

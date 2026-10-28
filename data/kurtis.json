@@ -24,46 +24,6 @@
     "hq": "navy-bloom-kurti"
   },
   {
-    "slug": "magenta-floral",
-    "name": "Magenta Floral",
-    "colour": "magenta",
-    "detail": "pink and blue floral embroidery, notch neck, bell sleeves with embroidered cuffs",
-    "img": "images/hq/magenta-floral-kurti-front.jpg",
-    "hq": "magenta-floral-kurti"
-  },
-  {
-    "slug": "royal-blue-gold",
-    "name": "Royal Blue Gold",
-    "colour": "royal blue",
-    "detail": "gold and pink floral embroidery, V-neck, embroidered cuffs",
-    "img": "images/hq/royal-blue-gold-kurti-front.jpg",
-    "hq": "royal-blue-gold-kurti"
-  },
-  {
-    "slug": "red-paisley",
-    "name": "Red Paisley",
-    "colour": "red",
-    "detail": "beige paisley yoke embroidery, round neck, bell sleeves with embroidered cuffs",
-    "img": "images/hq/red-paisley-kurti-front.jpg",
-    "hq": "red-paisley-kurti"
-  },
-  {
-    "slug": "lavender-floral",
-    "name": "Lavender Floral",
-    "colour": "lavender",
-    "detail": "pink and white floral embroidery, notch neck, embroidered bell sleeves",
-    "img": "images/hq/lavender-floral-kurti-front.jpg",
-    "hq": "lavender-floral-kurti"
-  },
-  {
-    "slug": "black-gold",
-    "name": "Black Gold",
-    "colour": "black",
-    "detail": "gold and pink floral embroidery, V-neck, bell sleeves with embroidered cuffs",
-    "img": "images/hq/black-gold-kurti-front.jpg",
-    "hq": "black-gold-kurti"
-  },
-  {
     "slug": "plum-star",
     "name": "Plum Star",
     "colour": "plum",
@@ -72,27 +32,11 @@
     "hq": "plum-star-kurti"
   },
   {
-    "slug": "mint-green",
-    "name": "Mint Green",
-    "colour": "mint green",
-    "detail": "white floral embroidery, notch neck, lace-trim sleeves",
-    "img": "images/hq/mint-green-kurti-front.jpg",
-    "hq": "mint-green-kurti"
-  },
-  {
     "slug": "ivory-notch",
     "name": "Ivory Notch",
     "colour": "ivory",
     "detail": "pastel peach floral embroidery, notch neck, bell sleeves",
     "img": "images/hq/ivory-notch-kurti-front.jpg",
     "hq": "ivory-notch-kurti"
-  },
-  {
-    "slug": "ivory-tonal",
-    "name": "Ivory Tonal",
-    "colour": "ivory",
-    "detail": "white tonal embroidery, round neck with placket, embroidered sleeves",
-    "img": "images/hq/ivory-tonal-kurti-front.jpg",
-    "hq": "ivory-tonal-kurti"
   }
 ]

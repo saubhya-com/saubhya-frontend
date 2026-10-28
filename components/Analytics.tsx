@@ -21,9 +21,8 @@ const load = (src: string) => {
   document.head.append(s);
 };
 const text = (el: Element) => (el.getAttribute("aria-label") || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 100);
-// where on the page it happened: the section id (or "hero"), or header / footer / scratch_card / sticky_bar
+// where on the page it happened: the section id (or "hero"), or header / footer / sticky_bar
 const where = (el: Element) => {
-  if (el.closest(".luck")) return "scratch_card";
   if (el.closest(".sticky-wa")) return "sticky_bar";
   const s = el.closest("section, header, footer");
   return s ? s.tagName === "SECTION" ? s.id || s.classList[0] || "section" : s.tagName.toLowerCase() : "page";

@@ -3,7 +3,6 @@ import { DESCRIPTION, FAQ, HOW_TO, IG, PHONE, REVIEWS, SAME_AS, SITE, SLIDES, TT
 import { Icon, Pic, srcset, ver } from "@/components/Pic";
 import Hero from "@/components/Hero";
 import ContactForm from "@/components/ContactForm";
-import ScratchCard from "@/components/ScratchCard";
 import AutoScroll from "@/components/AutoScroll";
 import AfterLoad from "@/components/AfterLoad";
 import StickyAsk from "@/components/StickyAsk";
@@ -318,7 +317,6 @@ export default function Page() {
 
       <SiteFooter />
       <StickyAsk href={WA_ASK} />
-      <ScratchCard bg={<Pic name="purple-tonal-kurti-gate-front" alt="" sizes="40vw" />} />
     </>
   );
 }

@@ -1,78 +1,98 @@
 [
   {
-    "slug": "red-bell",
-    "name": "Red Bell",
+    "slug": "red-yoke",
+    "name": "Red Yoke",
     "colour": "red",
-    "detail": "beige-gold floral embroidery, notch neck, bell sleeves with embroidered cuffs",
-    "img": "images/hq/red-bell-kurti-front.jpg",
-    "hq": "red-bell-kurti"
+    "detail": "white embroidered V-yoke, notch neck, embroidered cuffs",
+    "img": "images/hq/red-yoke-kurti-front.jpg",
+    "hq": "red-yoke-kurti"
   },
   {
-    "slug": "blue-placket",
-    "name": "Blue Placket",
-    "colour": "blue",
-    "detail": "blue and gold floral embroidery, embroidered front placket, balloon sleeves",
-    "img": "images/hq/blue-placket-kurti-front.jpg",
-    "hq": "blue-placket-kurti"
+    "slug": "ivory-rose",
+    "name": "Ivory Rose",
+    "colour": "ivory",
+    "detail": "pink floral embroidery, V-neck, bell sleeves",
+    "img": "images/hq/ivory-rose-kurti-front.jpg",
+    "hq": "ivory-rose-kurti"
   },
   {
-    "slug": "purple-tonal",
-    "name": "Purple Tonal",
-    "colour": "purple",
-    "detail": "beige tonal embroidery, notch neck, embroidered hem and sleeves",
-    "img": "images/hq/purple-tonal-kurti-outdoor-front.jpg",
-    "hq": "purple-tonal-kurti-outdoor",
-    "ig": "https://www.instagram.com/p/Dd6mWVIokgx/"
+    "slug": "navy-bloom",
+    "name": "Navy Bloom",
+    "colour": "navy",
+    "detail": "blue floral embroidery, notch neck, embroidered bell sleeves",
+    "img": "images/hq/navy-bloom-kurti-front.jpg",
+    "hq": "navy-bloom-kurti"
   },
   {
-    "slug": "blue-notch",
-    "name": "Blue Notch",
-    "colour": "blue",
-    "detail": "white embroidery, notch neck",
-    "img": "images/hq/blue-notch-kurti-front.jpg",
-    "hq": "blue-notch-kurti",
-    "ig": "https://www.instagram.com/p/Dd_mKKJo23F/"
+    "slug": "magenta-floral",
+    "name": "Magenta Floral",
+    "colour": "magenta",
+    "detail": "pink and blue floral embroidery, notch neck, bell sleeves with embroidered cuffs",
+    "img": "images/hq/magenta-floral-kurti-front.jpg",
+    "hq": "magenta-floral-kurti"
   },
   {
-    "slug": "blush-lilac",
-    "name": "Blush Lilac",
-    "colour": "light pink-lilac",
-    "detail": "pink floral embroidery, notch neck, bell sleeves",
-    "img": "images/hq/blush-lilac-kurti-smile-front.jpg",
-    "hq": "blush-lilac-kurti-smile",
-    "ig": "https://www.instagram.com/p/Dd9NwP_pLPL/"
-  },
-  {
-    "slug": "royal-blue-tonal",
-    "name": "Royal Blue Tonal",
+    "slug": "royal-blue-gold",
+    "name": "Royal Blue Gold",
     "colour": "royal blue",
-    "detail": "light blue tonal embroidery, round neck",
-    "img": "images/hq/royal-blue-tonal-kurti-pose-front.jpg",
-    "hq": "royal-blue-tonal-kurti-pose",
-    "ig": "https://www.instagram.com/p/Dd85ySYoOfv/"
+    "detail": "gold and pink floral embroidery, V-neck, embroidered cuffs",
+    "img": "images/hq/royal-blue-gold-kurti-front.jpg",
+    "hq": "royal-blue-gold-kurti"
   },
   {
-    "slug": "maroon-border",
-    "name": "Maroon Border",
-    "colour": "maroon",
-    "detail": "beige-gold embroidery down the placket and on the cuffs, mandarin collar, button front",
-    "img": "images/hq/maroon-border-kurti-front.jpg",
-    "hq": "maroon-border-kurti"
+    "slug": "red-paisley",
+    "name": "Red Paisley",
+    "colour": "red",
+    "detail": "beige paisley yoke embroidery, round neck, bell sleeves with embroidered cuffs",
+    "img": "images/hq/red-paisley-kurti-front.jpg",
+    "hq": "red-paisley-kurti"
   },
   {
-    "slug": "navy-tulip",
-    "name": "Navy Tulip",
-    "colour": "navy",
-    "detail": "blue tulip embroidery, mandarin collar, button front, embroidered cuffs",
-    "img": "images/hq/navy-tulip-kurti-front.jpg",
-    "hq": "navy-tulip-kurti"
+    "slug": "lavender-floral",
+    "name": "Lavender Floral",
+    "colour": "lavender",
+    "detail": "pink and white floral embroidery, notch neck, embroidered bell sleeves",
+    "img": "images/hq/lavender-floral-kurti-front.jpg",
+    "hq": "lavender-floral-kurti"
   },
   {
-    "slug": "navy-silver",
-    "name": "Navy Silver",
-    "colour": "navy",
-    "detail": "silver paisley embroidery on the yoke and sleeve borders, notch neck",
-    "img": "images/hq/navy-silver-kurti-front.jpg",
-    "hq": "navy-silver-kurti"
+    "slug": "black-gold",
+    "name": "Black Gold",
+    "colour": "black",
+    "detail": "gold and pink floral embroidery, V-neck, bell sleeves with embroidered cuffs",
+    "img": "images/hq/black-gold-kurti-front.jpg",
+    "hq": "black-gold-kurti"
+  },
+  {
+    "slug": "plum-star",
+    "name": "Plum Star",
+    "colour": "plum",
+    "detail": "white star embroidery on the yoke, round neck, striped cuffs",
+    "img": "images/hq/plum-star-kurti-front.jpg",
+    "hq": "plum-star-kurti"
+  },
+  {
+    "slug": "mint-green",
+    "name": "Mint Green",
+    "colour": "mint green",
+    "detail": "white floral embroidery, notch neck, lace-trim sleeves",
+    "img": "images/hq/mint-green-kurti-front.jpg",
+    "hq": "mint-green-kurti"
+  },
+  {
+    "slug": "ivory-notch",
+    "name": "Ivory Notch",
+    "colour": "ivory",
+    "detail": "pastel peach floral embroidery, notch neck, bell sleeves",
+    "img": "images/hq/ivory-notch-kurti-front.jpg",
+    "hq": "ivory-notch-kurti"
+  },
+  {
+    "slug": "ivory-tonal",
+    "name": "Ivory Tonal",
+    "colour": "ivory",
+    "detail": "white tonal embroidery, round neck with placket, embroidered sleeves",
+    "img": "images/hq/ivory-tonal-kurti-front.jpg",
+    "hq": "ivory-tonal-kurti"
   }
 ]

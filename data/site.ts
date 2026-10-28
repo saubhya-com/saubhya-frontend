@@ -23,9 +23,9 @@ export type Kurti = KurtiRow & { title: string; desc: string; alt: string; thumb
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // Edit kurtis.json to add/remove/rename a kurti, then run make_images.py. Every kurti needs its own photo (`hq`, a
-// master in ~/Documents/Saubhya/site_photos); never the List.xlsx sheet images (Rohan, 2026-10-06). The site shows the
-// 2:3 "-front" crop: head to hem when her face looks good, cut at the neck when it doesn't. HD photos only: kurtis whose
-// only photo is a 720p Instagram-reel grab wait in kurtis-no-hd.json until they're shot properly (Rohan, 2026-10-06).
+// master in ~/Documents/Saubhya/site_stills_1027/masters, made by tools/stills_1027.py); never the List.xlsx sheet images (Rohan, 2026-10-06). The site shows the
+// 2:3 "-front" crop: head to hem when her face looks good, cut at the neck when it doesn't. HD photos only (Rohan, 2026-10-06).
+// 2026-10-28: the whole collection was replaced with the Oct 27 shoot kurtis (Rohan: "remove all and add all new ones").
 export const kurtis: Kurti[] = (kurtiRows as KurtiRow[]).map(k => ({
   ...k,
   img: k.hq ? `images/hq/${k.hq}.jpg` : k.img,
@@ -103,9 +103,9 @@ export const REVIEWS: [string, string][] = [
 // Hero carousel, in order: front-on, full-kurti photos only (side-on and sitting shots are left out). HD masters only
 // (1080p or better): never the 720p Instagram-reel grabs (Rohan, 2026-10-06).
 export const SLIDES = [
-  { pic: "purple-tonal-kurti-outdoor-front", name: "Purple Tonal", alt: "Purple cotton kurti with beige tonal embroidery on the neck, sleeves and hem" },
-  { pic: "blush-lilac-kurti-smile-front", name: "Blush Lilac", alt: "Light pink-lilac kurti with pink floral embroidery, notch neck and bell sleeves, Saubhya Nepal" },
-  { pic: "red-bell-kurti-front", name: "Red Bell", alt: "Red kurti with beige-gold floral embroidery, notch neck and bell sleeves" },
-  { pic: "blue-placket-kurti-front", name: "Blue Placket", alt: "Blue kurti with blue and gold floral embroidery and an embroidered front placket" },
-  { pic: "royal-blue-tonal-kurti-pose-front", name: "Royal Blue Tonal", alt: "Smiling woman in a royal blue kurti with light blue tonal embroidery and white pants" },
+  { pic: "red-yoke-kurti-front", name: "Red Yoke", alt: "Smiling woman in a red kurti with a white embroidered V-yoke and white pants" },
+  { pic: "ivory-rose-kurti-front", name: "Ivory Rose", alt: "Ivory kurti with pink floral embroidery on the V-neck and bell sleeves, Saubhya Nepal" },
+  { pic: "navy-bloom-kurti-front", name: "Navy Bloom", alt: "Navy kurti with blue floral embroidery on the notch neck and bell sleeves" },
+  { pic: "royal-blue-gold-kurti-front", name: "Royal Blue Gold", alt: "Smiling woman in a royal blue kurti with gold and pink floral embroidery on the V-neck" },
+  { pic: "red-paisley-kurti-front", name: "Red Paisley", alt: "Red kurti with a beige paisley embroidered yoke and bell sleeves" },
 ];

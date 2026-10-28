@@ -11,8 +11,8 @@ import { SiteFooter, SiteHeader, SoldOut, Sprite, WaDot, ext } from "@/component
 // the gliding photo strip in the Instagram section: our own HD shots, each opens that kurti's Instagram post
 // (the only photos that still do: every other kurti photo opens WhatsApp with that kurti's price question ready)
 const REEL = [
-  ["red-bell-kurti-front", "Red Bell"], ["purple-tonal-kurti-outdoor", "Purple Tonal"], ["blue-placket-kurti-front", "Blue Placket"],
-  ["blush-lilac-kurti-smile", "Blush Lilac"], ["blue-notch-kurti", "Blue Notch"], ["royal-blue-tonal-kurti-hero", "Royal Blue Tonal"],
+  ["red-yoke-kurti-front", "Red Yoke"], ["magenta-floral-kurti-front", "Magenta Floral"], ["navy-bloom-kurti-front", "Navy Bloom"],
+  ["mint-green-kurti-front", "Mint Green"], ["ivory-rose-kurti-front", "Ivory Rose"], ["royal-blue-gold-kurti-front", "Royal Blue Gold"],
 ] as const;
 // the hero frame is min(86%, 440px) on phones and at most 520px on desktop (globals.css .hero-frame)
 const HERO_SIZES = "(max-width: 900px) min(86vw, 440px), 520px";
@@ -29,7 +29,7 @@ function jsonLd() {
     {
       "@type": "OnlineStore", "@id": `${SITE}/#store`, name: "Saubhya", alternateName: ["saubhya.np", "सौभ्य"],
       url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/images/icon-512.png`, width: 512, height: 512 },
-      image: `${SITE}/images/hq/purple-tonal-kurti-outdoor.jpg`, slogan: "Premium embroidery kurtis from Nepal",
+      image: `${SITE}/images/hq/red-yoke-kurti.jpg`, slogan: "Premium embroidery kurtis from Nepal",
       description: DESCRIPTION, telephone: PHONE, sameAs: SAME_AS, currenciesAccepted: "NPR",
       areaServed: { "@type": "Country", name: "Nepal" },
       contactPoint: {
@@ -49,7 +49,7 @@ function jsonLd() {
       "@type": "WebPage", "@id": `${SITE}/#webpage`, url: `${SITE}/`,
       name: "Kurti in Nepal: Handpicked Cotton Kurtis & Sets | Saubhya",
       isPartOf: { "@id": `${SITE}/#website` }, about: { "@id": `${SITE}/#store` },
-      primaryImageOfPage: `${SITE}/images/hq/purple-tonal-kurti-outdoor.jpg`, inLanguage: "en-NP",
+      primaryImageOfPage: `${SITE}/images/hq/red-yoke-kurti.jpg`, inLanguage: "en-NP",
       description: DESCRIPTION,
       // what voice assistants and answer engines should read out
       speakable: { "@type": "SpeakableSpecification", cssSelector: ["#about .first", "#contact .lede", "#faq summary"] },
@@ -112,10 +112,10 @@ export default function Page() {
               <p className="lede">You don&apos;t need an occasion to look good. At home, at the office, out for tea.</p>
             </div>
             <div className="look">
-              <figure><a href={ask("Purple Tonal")} {...ext} aria-label="Ask the price of Purple Tonal on WhatsApp"><AfterLoad><Pic name="purple-tonal-kurti-gate-front" alt="Purple embroidered cotton kurti, worn by a garden gate" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Purple Tonal</figcaption></figure>
-              <figure><a href={ask("Red Bell")} {...ext} aria-label="Ask the price of Red Bell on WhatsApp"><AfterLoad><Pic name="red-bell-kurti-front" alt="Red kurti with beige-gold floral embroidery and bell sleeves" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Red Bell</figcaption></figure>
-              <figure><a href={ask("Blue Placket")} {...ext} aria-label="Ask the price of Blue Placket on WhatsApp"><AfterLoad><Pic name="blue-placket-kurti-front" alt="Blue kurti with blue and gold floral embroidery and an embroidered front placket" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Blue Placket</figcaption></figure>
-              <figure><a href={ask("Royal Blue Tonal")} {...ext} aria-label="Ask the price of Royal Blue Tonal on WhatsApp"><AfterLoad><Pic name="royal-blue-tonal-kurti-pose-front" alt="Royal blue kurti with light blue tonal embroidery, worn with white pants" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Royal Blue Tonal</figcaption></figure>
+              <figure><a href={ask("Magenta Floral")} {...ext} aria-label="Ask the price of Magenta Floral on WhatsApp"><AfterLoad><Pic name="magenta-floral-kurti-front" alt="Magenta kurti with pink and blue floral embroidery on the notch neck" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Magenta Floral</figcaption></figure>
+              <figure><a href={ask("Lavender Floral")} {...ext} aria-label="Ask the price of Lavender Floral on WhatsApp"><AfterLoad><Pic name="lavender-floral-kurti-front" alt="Smiling woman in a lavender kurti with pink and white floral embroidery" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Lavender Floral</figcaption></figure>
+              <figure><a href={ask("Black Gold")} {...ext} aria-label="Ask the price of Black Gold on WhatsApp"><AfterLoad><Pic name="black-gold-kurti-front" alt="Black kurti with gold and pink floral embroidery on the V-neck and cuffs" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Black Gold</figcaption></figure>
+              <figure><a href={ask("Plum Star")} {...ext} aria-label="Ask the price of Plum Star on WhatsApp"><AfterLoad><Pic name="plum-star-kurti-front" alt="Plum kurti with white star embroidery on the yoke, worn with white pants" sizes="(min-width: 900px) 24vw, 50vw" /></AfterLoad><WaDot /></a><figcaption>Plum Star</figcaption></figure>
             </div>
             <AutoScroll target=".look" />
           </div>
@@ -182,7 +182,7 @@ export default function Page() {
             left in it before reaching a single kurti (Clarity attention + scroll maps, Oct 2026) */}
         <section className="detail" aria-labelledby="detail-h">
           <div className="wrap">
-            <figure><a href={ask("Blush Lilac")} {...ext} aria-label="Ask the price of Blush Lilac on WhatsApp"><AfterLoad><Pic name="blush-lilac-kurti-smile-front" alt="Blush lilac cotton kurti with pink floral embroidery on the notch neck and cuffs" sizes="(min-width: 900px) 45vw, 100vw" /></AfterLoad><WaDot /></a></figure>
+            <figure><a href={ask("Ivory Notch")} {...ext} aria-label="Ask the price of Ivory Notch on WhatsApp"><AfterLoad><Pic name="ivory-notch-kurti-front" alt="Smiling woman in an ivory kurti with pastel peach floral embroidery on the notch neck" sizes="(min-width: 900px) 45vw, 100vw" /></AfterLoad><WaDot /></a></figure>
             <div>
               <h2 id="detail-h">Looks dressy. Feels <em>effortless</em>.</h2>
               <p className="lede">Light and soft for a full day, pretty enough for the office.</p>
@@ -192,7 +192,7 @@ export default function Page() {
                 <div><dt>Relaxed fit</dt><dd>Flowy, full day comfortable</dd></div>
                 <div><dt>Kurti or set</dt><dd>With plazo or pants</dd></div>
               </dl>
-              <a className="more" href={ask("Blush Lilac")} {...ext}>Ask the price of this kurti <Icon id="arrow" /></a>
+              <a className="more" href={ask("Ivory Notch")} {...ext}>Ask the price of this kurti <Icon id="arrow" /></a>
             </div>
           </div>
         </section>
@@ -239,7 +239,7 @@ export default function Page() {
               </div>
               <div className="wa-msgs">
                 <div className="out wa-vid">
-                  <span className="ph"><Pic name="blush-lilac-kurti-smile-front" alt="Photo the customer sent: the Blush Lilac kurti" sizes="190px" /></span>
+                  <span className="ph"><Pic name="ivory-rose-kurti-front" alt="Photo the customer sent: the Ivory Rose kurti" sizes="190px" /></span>
                 </div>
                 <p className="out">Yo available cha?</p>
                 <p className="in">Namaste maam 🤍 available cha</p>

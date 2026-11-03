@@ -14,6 +14,7 @@ seated. Rejected: all seated café/garden/wall photos (kurti folded on the lap),
 9848/9862 (eyes closed), 9884 (looking down), 9934 (eyes down), 9854 green video (dupatta over the kurti, reads olive in sun).
 Run: python3 tools/stills_1103.py"""
 import pathlib, subprocess
+import cv2, numpy as np
 from PIL import Image
 ROOT = pathlib.Path(__file__).parent.parent
 OUT = ROOT / "public/images/hq"; TH = ROOT / "public/images/thumbs"
@@ -22,10 +23,22 @@ FACES = pathlib.Path("~/code/personal/saubhya-site/tools/faces").expanduser()
 MAP = {"mauve-keyhole-kurti": "mauve", "red-fan-kurti": "red", "green-leaf-kurti": "green", "sand-vine-kurti": "beige",
        "peach-chikan-kurti": "peach"}
 FACE = {"mauve-keyhole-kurti", "red-fan-kurti"}
+
+def calm(im):
+    """Rohan 2026-11-03: "very sunny and very bright, fix it a little". Gentle Lab grade (the montage sun fix, softer):
+    exposure x0.94, roll-off above L60, sunlit hedge/foliage -18 % chroma and -6 % L. Kurti colours and skin untouched."""
+    x = np.asarray(im, dtype=np.float32) / 255
+    L = cv2.cvtColor(x, cv2.COLOR_RGB2LAB); l, a, b = L[..., 0], L[..., 1], L[..., 2]
+    hl = np.clip((l - 60) / 40, 0, 1); l = l * 0.94 - 6.0 * hl * hl
+    C = np.hypot(a, b); h = np.degrees(np.arctan2(b, a))
+    fol = np.clip((C - 22) / 10, 0, 1) * np.clip(1 - np.abs(h - 118) / 28, 0, 1)
+    a = a * (1 - 0.18 * fol); b = b * (1 - 0.18 * fol); l = l * (1 - 0.06 * fol)
+    y = cv2.cvtColor(np.stack([l, a, b], -1).astype(np.float32), cv2.COLOR_LAB2RGB)
+    return Image.fromarray((np.clip(y, 0, 1) * 255 + .5).astype(np.uint8))
 for name, src in MAP.items():
     path = SRC / f"{src}.png"
     top, *rest = subprocess.run([str(FACES), str(path)], capture_output=True, text=True, check=True).stdout.split()[1:]
-    im = Image.open(path).convert("RGB"); W, H = im.size
+    im = calm(Image.open(path).convert("RGB")); W, H = im.size
     ft, fb, cx = float(top), float(rest[0]), float(rest[1])
     if name in FACE:
         y0 = max(0, int((ft - (fb - ft) * .6) * H))

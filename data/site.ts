@@ -104,9 +104,14 @@ export const REVIEWS: [string, string][] = [
 // Hero carousel, in order: front-on, full-kurti photos only (side-on and sitting shots are left out). HD masters only
 // (1080p or better): never the 720p Instagram-reel grabs (Rohan, 2026-10-06).
 export const SLIDES = [
+  { pic: "mauve-keyhole-kurti-front", name: "Mauve Keyhole", alt: "Smiling woman in a mauve-brown kurti set with rose floral embroidery and a keyhole neck" },
+  { pic: "red-fan-kurti-front", name: "Red Fan", alt: "Smiling woman in a red kurti set with white fan embroidery in a marigold field" },
   { pic: "red-yoke-kurti-front", name: "Red Yoke", alt: "Smiling woman in a red kurti with a white embroidered V-yoke and white pants" },
   { pic: "ivory-rose-kurti-front", name: "Ivory Rose", alt: "Ivory kurti with pink floral embroidery on the V-neck and bell sleeves, Saubhya Nepal" },
   { pic: "navy-bloom-kurti-front", name: "Navy Bloom", alt: "Navy kurti with blue floral embroidery on the notch neck and bell sleeves" },
   { pic: "plum-star-kurti-front", name: "Plum Star", alt: "Plum kurti with white star embroidery on the yoke, worn with white pants" },
   { pic: "ivory-notch-kurti-front", name: "Ivory Notch", alt: "Ivory kurti with pastel peach floral embroidery on the notch neck" },
+  { pic: "green-leaf-kurti-front", name: "Green Leaf", alt: "Dark green kurti set with white leaf embroidery and a notch neck" },
+  { pic: "sand-vine-kurti-front", name: "Sand Vine", alt: "Sand beige chikankari kurti set with sage vine borders" },
+  { pic: "peach-chikan-kurti-front", name: "Peach Chikan", alt: "Peach chikankari kurti set with a lace hem and dupatta" },
 ];

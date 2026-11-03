@@ -1,5 +1,45 @@
 [
   {
+    "slug": "mauve-keyhole",
+    "name": "Mauve Keyhole",
+    "colour": "mauve brown",
+    "detail": "rose floral embroidery all over, keyhole neck, 3-piece set with pants and dupatta",
+    "img": "images/hq/mauve-keyhole-kurti-front.jpg",
+    "hq": "mauve-keyhole-kurti"
+  },
+  {
+    "slug": "red-fan",
+    "name": "Red Fan",
+    "colour": "red",
+    "detail": "white fan embroidery on the sleeves and pants, mirror work, button placket, 3-piece set",
+    "img": "images/hq/red-fan-kurti-front.jpg",
+    "hq": "red-fan-kurti"
+  },
+  {
+    "slug": "green-leaf",
+    "name": "Green Leaf",
+    "colour": "dark green",
+    "detail": "white leaf embroidery, notch neck, 3-piece set with pants and dupatta",
+    "img": "images/hq/green-leaf-kurti-front.jpg",
+    "hq": "green-leaf-kurti"
+  },
+  {
+    "slug": "sand-vine",
+    "name": "Sand Vine",
+    "colour": "sand beige",
+    "detail": "white chikankari yoke with sage vine borders, V-neck, 3-piece set with dupatta",
+    "img": "images/hq/sand-vine-kurti-front.jpg",
+    "hq": "sand-vine-kurti"
+  },
+  {
+    "slug": "peach-chikan",
+    "name": "Peach Chikan",
+    "colour": "peach",
+    "detail": "white chikankari all over, lace hem, V-neck, 3-piece set with dupatta",
+    "img": "images/hq/peach-chikan-kurti-front.jpg",
+    "hq": "peach-chikan-kurti"
+  },
+  {
     "slug": "red-yoke",
     "name": "Red Yoke",
     "colour": "red",

@@ -11,9 +11,10 @@ import { SiteFooter, SiteHeader, SoldOut, Sprite, WaDot, ext } from "@/component
 // the gliding photo strip in the Instagram section: our own HD shots, each opens that kurti's Instagram post
 // (the only photos that still do: every other kurti photo opens WhatsApp with that kurti's price question ready)
 const REEL = [
+  ["red-floral-kurti-front", "Red Floral"], ["royal-blue-tonal-kurti-front", "Royal Blue Tonal"], ["red-bell-kurti-front", "Red Bell"],
+  ["red-garden-kurti-front", "Red Garden"],
   ["red-yoke-kurti-front", "Red Yoke"], ["navy-bloom-kurti-front", "Navy Bloom"], ["ivory-rose-kurti-front", "Ivory Rose"],
   ["plum-star-kurti-front", "Plum Star"], ["ivory-notch-kurti-front", "Ivory Notch"],
-  ["mauve-keyhole-kurti-front", "Mauve Keyhole"], ["red-fan-kurti-front", "Red Fan"], ["green-leaf-kurti-front", "Green Leaf"],
   ["sand-vine-kurti-front", "Sand Vine"], ["peach-chikan-kurti-front", "Peach Chikan"],
 ] as const;
 // the hero frame is min(86%, 440px) on phones and at most 520px on desktop (globals.css .hero-frame)

@@ -1,27 +1,39 @@
 [
   {
-    "slug": "mauve-keyhole",
-    "name": "Mauve Keyhole",
-    "colour": "mauve brown",
-    "detail": "rose floral embroidery all over, keyhole neck, 3-piece set with pants and dupatta",
-    "img": "images/hq/mauve-keyhole-kurti-front.jpg",
-    "hq": "mauve-keyhole-kurti"
-  },
-  {
-    "slug": "red-fan",
-    "name": "Red Fan",
+    "slug": "red-floral",
+    "name": "Red Floral",
     "colour": "red",
-    "detail": "white fan embroidery on the sleeves and pants, mirror work, button placket, 3-piece set",
-    "img": "images/hq/red-fan-kurti-front.jpg",
-    "hq": "red-fan-kurti"
+    "detail": "multicolour floral embroidery, notch neck, embroidered cuffs and a mandala motif",
+    "img": "images/hq/red-floral-kurti-front.jpg",
+    "hq": "red-floral-kurti",
+    "ig": "https://www.instagram.com/p/DdFj4trSJwb/"
   },
   {
-    "slug": "green-leaf",
-    "name": "Green Leaf",
-    "colour": "dark green",
-    "detail": "white leaf embroidery, notch neck, 3-piece set with pants and dupatta",
-    "img": "images/hq/green-leaf-kurti-front.jpg",
-    "hq": "green-leaf-kurti"
+    "slug": "royal-blue-tonal",
+    "name": "Royal Blue Tonal",
+    "colour": "royal blue",
+    "detail": "light blue tonal embroidery with mirror work, round neck, embroidered sleeves",
+    "img": "images/hq/royal-blue-tonal-kurti-front.jpg",
+    "hq": "royal-blue-tonal-kurti",
+    "ig": "https://www.instagram.com/p/Dd85ySYoOfv/"
+  },
+  {
+    "slug": "red-bell",
+    "name": "Red Bell",
+    "colour": "red",
+    "detail": "peach-gold floral embroidery, notch neck, bell sleeves with embroidered cuffs",
+    "img": "images/hq/red-bell-kurti-front.jpg",
+    "hq": "red-bell-kurti",
+    "ig": "https://www.instagram.com/p/DedEwaESmWc/"
+  },
+  {
+    "slug": "red-garden",
+    "name": "Red Garden",
+    "colour": "red",
+    "detail": "beige floral embroidery on the notch neck, sleeves and hem",
+    "img": "images/hq/red-garden-kurti-front.jpg",
+    "hq": "red-garden-kurti",
+    "ig": "https://www.instagram.com/p/DecHPg5ppzJ/"
   },
   {
     "slug": "sand-vine",

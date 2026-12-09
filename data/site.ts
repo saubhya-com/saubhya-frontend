@@ -111,7 +111,7 @@ export const REVIEWS: [string, string][] = [
 export const SLIDES = [
   { pic: "green-pheran-kurti-front", name: "Green Pheran", alt: "Deep green woolen pheran with multicolour embroidery on the neck and sleeves" },
   { pic: "teal-woolen-kurti-front", name: "Teal Woolen", alt: "Teal woolen short kurti with multicolour placket embroidery and an embroidered hem" },
-  { pic: "red-floral-kurti-front", name: "Red Floral", alt: "Smiling woman in a red kurti with multicolour floral embroidery on the notch neck and cuffs" },
+  { pic: "red-floral-kurti-front", name: "Red Floral", alt: "Red kurti with multicolour floral embroidery on the notch neck and cuffs, worn with white pants" },
   { pic: "royal-blue-tonal-kurti-front", name: "Royal Blue Tonal", alt: "Smiling woman in a royal blue kurti with light blue tonal embroidery, worn with white pants" },
   { pic: "red-yoke-kurti-front", name: "Red Yoke", alt: "Smiling woman in a red kurti with a white embroidered V-yoke and white pants" },
   { pic: "ivory-rose-kurti-front", name: "Ivory Rose", alt: "Ivory kurti with pink floral embroidery on the V-neck and bell sleeves, Saubhya Nepal" },

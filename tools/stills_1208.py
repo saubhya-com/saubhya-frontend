@@ -6,7 +6,8 @@ face-scored (facescore) and the top full-body frames eye-checked.
 Masters: ~/Documents/Saubhya/site_stills_1208/masters/ (frame n of fps=5; the reels sit one folder up):
   red-bell          DedEwaESmWc #42  (hands together, bell sleeves; closed-lip smile -> below the chin)
   red-garden        DecHPg5ppzJ #14  (arms out, sleeve and hem embroidery; pout -> below the chin)
-  red-floral        DdFj4trSJwb #34  (open smile, head to hem)                                       FACE
+  red-floral        DdFj4trSJwb @ 10.3 s (standing still, sharpest frame; mid-word -> below the chin). Was #34: soft,
+                    arm blurred mid-swing, caught mid-word (Rohan 2026-12-09: 'This is bad')
   royal-blue-tonal  Dd85ySYoOfv #98  (open smile, eyes open, head to hem; no caption on this frame)   FACE
 Left off: Cream Placket (DfJG2_2xi_G). Every frame cuts the long kurti mid-thigh, so no head-to-hem shot.
 Run: swiftc -O tools/faces.swift -o tools/faces && python3 tools/stills_1208.py"""
@@ -16,7 +17,7 @@ ROOT = pathlib.Path(__file__).parent.parent
 OUT = ROOT / "public/images/hq"; TH = ROOT / "public/images/thumbs"
 SRC = pathlib.Path("~/Documents/Saubhya/site_stills_1208/masters").expanduser()
 NAMES = ["red-bell", "red-garden", "red-floral", "royal-blue-tonal"]
-FACE = {"red-floral", "royal-blue-tonal"}
+FACE = {"royal-blue-tonal"}
 
 for line in subprocess.run([str(ROOT / "tools/faces"), *(str(SRC / f"{n}.png") for n in NAMES)],
                            capture_output=True, text=True, check=True).stdout.splitlines():

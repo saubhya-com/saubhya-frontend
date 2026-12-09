@@ -17,8 +17,9 @@ export const WA_HELLO = wa("Hi Saubhya");
 export const WA_ASK = wa("Hi Saubhya, I'd like to know a kurti's price.");
 export const [IG, TT] = SAME_AS;
 
-type KurtiRow = { slug: string; name: string; colour: string; detail: string; img: string; hq: string; ig?: string; soldOut?: boolean };
-export type Kurti = KurtiRow & { title: string; desc: string; alt: string; thumb: string; photo: string };
+type KurtiRow = { slug: string; name: string; colour: string; detail: string; img: string; hq: string; ig?: string; soldOut?: boolean;
+  kind?: string; fabric?: string; fabricNote?: string; set?: string };  // kind/fabric default: short kurti, cotton viscose
+export type Kurti = KurtiRow & { fabric: string; fabricNote: string; set: string; title: string; desc: string; alt: string; thumb: string; photo: string };
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -30,9 +31,13 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export const kurtis: Kurti[] = (kurtiRows as KurtiRow[]).map(k => ({
   ...k,
   img: k.hq ? `images/hq/${k.hq}.jpg` : k.img,
-  title: `${k.name} Embroidered Kurti`,
-  desc: `${cap(k.colour)} embroidered short kurti in cotton viscose: ${k.detail}.`,
-  alt: `${k.name} embroidered cotton kurti, ${k.detail}, Saubhya Nepal`,
+  fabric: k.fabric ?? "Cotton viscose",
+  fabricNote: k.fabricNote ?? "light, soft, breathable",
+  set: k.set ?? "Kurti only, with plazo, or with pants",
+  title: k.kind === "pheran" ? `Embroidered ${k.name}` : `${k.name} Embroidered Kurti`,
+  desc: k.fabric ? `${cap(k.colour)} embroidered ${k.fabric.toLowerCase()} ${k.kind ?? "short kurti"}: ${k.detail}.`
+    : `${cap(k.colour)} embroidered short kurti in cotton viscose: ${k.detail}.`,
+  alt: `${k.name} embroidered ${k.fabric ? `${k.fabric.toLowerCase()} ${k.kind ?? "kurti"}` : "cotton kurti"}, ${k.detail}, Saubhya Nepal`,
   thumb: `images/thumbs/${k.slug}.webp`,
   photo: `${k.hq}-front`,
 }));
@@ -104,6 +109,8 @@ export const REVIEWS: [string, string][] = [
 // Hero carousel, in order: front-on, full-kurti photos only (side-on and sitting shots are left out). HD masters only
 // (1080p or better): never the 720p Instagram-reel grabs (Rohan, 2026-10-06).
 export const SLIDES = [
+  { pic: "green-pheran-kurti-front", name: "Green Pheran", alt: "Deep green woolen pheran with multicolour embroidery on the neck and sleeves" },
+  { pic: "teal-woolen-kurti-front", name: "Teal Woolen", alt: "Teal woolen short kurti with multicolour placket embroidery and an embroidered hem" },
   { pic: "red-floral-kurti-front", name: "Red Floral", alt: "Smiling woman in a red kurti with multicolour floral embroidery on the notch neck and cuffs" },
   { pic: "royal-blue-tonal-kurti-front", name: "Royal Blue Tonal", alt: "Smiling woman in a royal blue kurti with light blue tonal embroidery, worn with white pants" },
   { pic: "red-yoke-kurti-front", name: "Red Yoke", alt: "Smiling woman in a red kurti with a white embroidered V-yoke and white pants" },

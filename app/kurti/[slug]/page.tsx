@@ -41,7 +41,7 @@ export default async function KurtiPage({ params }: Props) {
     "@graph": [
       {
         "@type": "Product", "@id": `${url}#product`, name: k.title, url, image: `${SITE}/${k.img}`, description: k.desc,
-        color: k.colour, material: "Cotton viscose", category: "Clothing > Kurtis",
+        color: k.colour, material: k.fabric, category: "Clothing > Kurtis",
         brand: { "@type": "Brand", name: "Saubhya" }, ...(k.soldOut && { offers: { "@type": "Offer", availability: "https://schema.org/SoldOut" } }), audience: { "@type": "PeopleAudience", suggestedGender: "female" },
       },
       {
@@ -79,10 +79,10 @@ export default async function KurtiPage({ params }: Props) {
               <p className="lede">{k.desc} Handpicked by Saubhya and delivered all over Nepal.</p>
               <dl className="facts">
                 <div><dt>Colour</dt><dd>{cap(k.colour)}</dd></div>
-                <div><dt>Fabric</dt><dd>Cotton viscose: light, soft, breathable</dd></div>
+                <div><dt>Fabric</dt><dd>{k.fabric}: {k.fabricNote}</dd></div>
                 <div><dt>Details</dt><dd>{cap(k.detail)}</dd></div>
                 <div><dt>Size</dt><dd>By bust, usually 38 to 46</dd></div>
-                <div><dt>Kurti or set</dt><dd>Kurti only, with plazo, or with pants</dd></div>
+                <div><dt>Kurti or set</dt><dd>{k.set}</dd></div>
                 <div><dt>Payment</dt><dd>Part in advance, the rest on delivery</dd></div>
               </dl>
               <div className="ctas">

@@ -11,6 +11,8 @@ import { SiteFooter, SiteHeader, SoldOut, Sprite, WaDot, ext } from "@/component
 // the gliding photo strip in the Instagram section: our own HD shots, each opens that kurti's Instagram post
 // (the only photos that still do: every other kurti photo opens WhatsApp with that kurti's price question ready)
 const REEL = [
+  ["green-pheran-kurti-front", "Green Pheran"], ["purple-pheran-kurti-front", "Purple Pheran"], ["wine-pheran-kurti-front", "Wine Pheran"],
+  ["mustard-woolen-kurti-front", "Mustard Woolen"], ["teal-woolen-kurti-front", "Teal Woolen"],
   ["red-floral-kurti-front", "Red Floral"], ["royal-blue-tonal-kurti-front", "Royal Blue Tonal"], ["red-bell-kurti-front", "Red Bell"],
   ["red-garden-kurti-front", "Red Garden"],
   ["red-yoke-kurti-front", "Red Yoke"], ["navy-bloom-kurti-front", "Navy Bloom"], ["ivory-rose-kurti-front", "Ivory Rose"],
@@ -64,7 +66,7 @@ function jsonLd() {
       itemListElement: kurtis.map((k, i) => ({
         "@type": "ListItem", position: i + 1, item: {
           "@type": "Product", "@id": `${SITE}/kurti/${k.slug}#product`, name: k.title, url: `${SITE}/kurti/${k.slug}`,
-          image: `${SITE}/${k.img}`, description: k.desc, color: k.colour, material: "Cotton viscose",
+          image: `${SITE}/${k.img}`, description: k.desc, color: k.colour, material: k.fabric,
           category: "Clothing > Kurtis", brand: { "@type": "Brand", name: "Saubhya" },
         },
       })),
